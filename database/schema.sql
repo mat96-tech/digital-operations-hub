@@ -1,6 +1,6 @@
 /*
 Digital Operations Hub
-SQL Server — esquema inicial (v0.1)
+SQL Server — esquema ampliado (v0.2)
 
 Todos los datos de prueba deben ser sintéticos.
 Ejecutar en una base de datos local creada para este proyecto.
@@ -23,7 +23,7 @@ BEGIN
     IsActive         BIT NOT NULL CONSTRAINT DF_Company_IsActive DEFAULT 1
     );
 END;
-GOO
+GO
 
 IF OBJECT_ID(N'core.Contact', N'U') IS NULL
 BEGIN
@@ -37,7 +37,7 @@ BEGIN
     CONSTRAINT FK_Contact_Company FOREIGN KEY (CompanyKey) REFERENCES core.Company(CompanyKey)
     );
 END;
-GOO
+GO
 
 IF OBJECT_ID(N'sales.Deal', N'U') IS NULL
 BEGIN
@@ -58,7 +58,7 @@ BEGIN
     CONSTRAINT CK_Deal_Amount CHECK (Amount IS NULL OR Amount >= 0)
     );
 END;
-GOO
+GO
 
 IF OBJECT_ID(N'ops.Project', N'U') IS NULL
 BEGIN
@@ -79,7 +79,7 @@ BEGIN
         ('NotStarted', 'InProgress', 'OnHold', 'InReview', 'Completed', 'Cancelled'))
     );
 END;
-GOO
+GO
 
 IF OBJECT_ID(N'ops.Document', N'U') IS NULL
 BEGIN
@@ -97,7 +97,7 @@ BEGIN
         ('Pending', 'Received', 'InReview', 'Observed', 'Approved', 'NotRequired'))
     );
 END;
-GOO
+GO
 
 IF OBJECT_ID(N'ops.ActivityLog', N'U') IS NULL
 BEGIN
@@ -111,7 +111,7 @@ BEGIN
     Details          NVARCHAR(1000) NULL
     );
 END;
-GOO
+GO
 
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Contact_CompanyKey' AND object_id = OBJECT_ID('core.Contact'))
     CREATE INDEX IX_Contact_CompanyKey ON core.Contact(CompanyKey);
