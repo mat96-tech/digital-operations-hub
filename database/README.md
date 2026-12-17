@@ -1,7 +1,7 @@
 # Base de datos — SQL Server
 
 ## Archivos
-- `schema.sql`: crea los esquemas y tablas; incluye comprobaciones para las extensiones v0.2; ejecutar inicialmente sobre una base vacía.
+- `schema.sql`: crea los esquemas y tablas; incluye comprobaciones de existencia para tablas, columnas e índices; puede volver a ejecutarse sobre la misma base.
 - `seed.sql`: inserta datos sintéticos con claves conocidas; solo inserta claves ausentes.
 - `queries.sql`: consultas de control y KPI iniciales.
 
@@ -22,3 +22,7 @@ No ejecutar estos scripts en una base productiva ni en bases de empleadores/clie
 
 ## Reinicio de laboratorio
 Para reiniciar el entorno, hacerlo únicamente sobre la base local de este proyecto. No se incluye un script de borrado automático para evitar eliminar datos por error.
+
+
+## Convención de fechas
+Los campos `DATETIME2` del modelo se interpretan como UTC. Power BI debe convertirlos a la zona de presentación requerida. Los campos `DATE` son fechas de negocio sin componente horario.
