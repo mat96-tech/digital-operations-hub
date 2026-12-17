@@ -36,6 +36,7 @@
 - [ ] Verificar que el flujo no actualiza etapas ni cierra negocios.
 
 ## Portfolio
+- [x] Borradores del caso de estudio en español e inglés preparados, pendientes de evidencia final.
 - [ ] Capturar CRM y dashboard con datos sintéticos.
 - [ ] Publicar arquitectura, problema, proceso, métricas y limitaciones.
 - [ ] Aclarar que es un caso de estudio independiente.
