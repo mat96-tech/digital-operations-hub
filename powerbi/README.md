@@ -12,6 +12,8 @@ Conectar Power BI Desktop a la base SQL Server local `DigitalOperationsHub`. Imp
 - `ops.Task`
 - `ops.ActivityLog`
 
+Para utilizar las medidas DAX sin cambios, renombrar las tablas importadas como `Company`, `Contact`, `Deal`, `Project`, `Document`, `Task` y `ActivityLog`, o editar las referencias DAX para mantener los nombres con esquema.
+
 ## Relaciones
 - Company 1:* Contact
 - Company 1:* Deal
