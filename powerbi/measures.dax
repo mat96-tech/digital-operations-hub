@@ -1,5 +1,5 @@
 -- Digital Operations Hub — medidas iniciales DAX
--- Crear estas medidas una por una en la tabla correspondiente o en una tabla Measures.
+-- Crear estas medidas una por una en una tabla Measures. Renombrar tablas importadas conforme a powerbi/README.md.
 
 Open Deals =
 CALCULATE (
