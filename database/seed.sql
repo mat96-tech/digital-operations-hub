@@ -57,6 +57,9 @@ IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 3)
 IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 4)
     INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
     VALUES (4, 4, 4, N'Automatización administrativa – Litoral', N'demo', N'closedwon', 3800.00, 'USD', '2026-09-18', '2026-09-18T10:00:00', '2026-09-18T12:00:00', '2026-09-30', '2026-09-28', NULL, NULL, N'LOCAL_SEED', NULL);
+IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 5)
+    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
+    VALUES (5, 4, 4, N'Automatización administrativa – fase 2 – Litoral', N'demo', N'qualifiedtobuy', NULL, NULL, '2026-12-12', '2026-12-12T10:00:00', '2026-12-12T11:00:00', '2027-01-10', NULL, NULL, NULL, N'LOCAL_SEED', NULL);
 SET IDENTITY_INSERT sales.Deal OFF;
 
 -- Projects
