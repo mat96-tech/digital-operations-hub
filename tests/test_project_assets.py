@@ -82,5 +82,21 @@ class TestDigitalOperationsHubAssets(unittest.TestCase):
         self.assertIn("independiente", readme.lower())
 
 
+    def test_database_guide_matches_setup(self):
+        guide = self.read("database/README.md")
+        self.assertIn("puede volver a ejecutarse", guide)
+        self.assertIn("UTC", guide)
+
+    def test_ci_workflow_is_versioned(self):
+        workflow = self.read(".github/workflows/project-validation.yml")
+        self.assertIn("python -m unittest discover -s tests -v", workflow)
+        self.assertIn("pull_request", workflow)
+
+    def test_readme_indexes_implementation_modules(self):
+        readme = self.read("README.md")
+        for folder in ("automation/", "database/", "docs/", "powerbi/", "metrics/"):
+            self.assertIn(folder, readme)
+
+
 if __name__ == "__main__":
     unittest.main()
