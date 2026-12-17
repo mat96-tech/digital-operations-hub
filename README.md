@@ -125,8 +125,20 @@ Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso
 
 ## 9. Estado
 
-**Fase actual: estructura y diseño inicial.** La documentación y los scripts iniciales se irán completando y validando a medida que se construyan los componentes en HubSpot, SQL Server, Power Automate y Power BI.
+**Fase actual: diseño y artefactos de implementación preparados.** El esquema y seed SQL, consultas, especificación de automatización, medidas DAX y documentación están versionados. La ejecución real en SQL Server, la creación del PBIX y el despliegue de Power Automate siguen pendientes de intervención en las aplicaciones de escritorio/cuentas conectadas.
 
 ---
 
 *Proyecto de portfolio personal. Datos de demostración ficticios.*
+
+
+## 10. Artefactos preparados
+
+- `database/schema.sql` y `database/seed.sql`: estructura relacional y datos de laboratorio.
+- `database/queries.sql`: consultas de pipeline, control documental, tareas, ciclo y calidad.
+- `powerbi/measures.dax`: medidas iniciales para el informe.
+- `automation/flow-spec.md`: diseño de alerta de oportunidades sin próximo paso.
+- `docs/hubspot-integration.md`: mapeo y límites de integración con el CRM.
+- `docs/testing-checklist.md`: pasos de validación y criterios de aceptación.
+
+Los seis registros de HubSpot son los únicos registros CRM creados para el caso hasta ahora. Los escenarios adicionales de Marea Retail y Litoral Gestión existen exclusivamente en el seed SQL.
