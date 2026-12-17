@@ -151,12 +151,13 @@ IF COL_LENGTH('sales.Deal', 'PipelineName') IS NULL
     ALTER TABLE sales.Deal ADD PipelineName NVARCHAR(80) NOT NULL
         CONSTRAINT DF_Deal_Pipeline DEFAULT 'default';
 IF COL_LENGTH('sales.Deal', 'LeadCreatedAt') IS NULL
-BEGIN
     ALTER TABLE sales.Deal ADD LeadCreatedAt DATETIME2(0) NULL;
-    UPDATE sales.Deal SET LeadCreatedAt = CAST(CreatedDate AS DATETIME2(0))
-    WHERE LeadCreatedAt IS NULL;
-    ALTER TABLE sales.Deal ALTER COLUMN LeadCreatedAt DATETIME2(0) NOT NULL;
-END;
+GO
+UPDATE sales.Deal SET LeadCreatedAt = CAST(CreatedDate AS DATETIME2(0))
+WHERE LeadCreatedAt IS NULL;
+GO
+ALTER TABLE sales.Deal ALTER COLUMN LeadCreatedAt DATETIME2(0) NOT NULL;
+GO
 IF COL_LENGTH('sales.Deal', 'FirstContactAt') IS NULL
     ALTER TABLE sales.Deal ADD FirstContactAt DATETIME2(0) NULL;
 IF COL_LENGTH('sales.Deal', 'NextStepAt') IS NULL
@@ -171,12 +172,13 @@ IF COL_LENGTH('sales.Deal', 'ExternalRecordId') IS NULL
 GO
 
 IF COL_LENGTH('ops.Project', 'ProjectCode') IS NULL
-BEGIN
     ALTER TABLE ops.Project ADD ProjectCode NVARCHAR(30) NULL;
-    UPDATE ops.Project SET ProjectCode = CONCAT('PRJ-', ProjectKey)
-    WHERE ProjectCode IS NULL;
-    ALTER TABLE ops.Project ALTER COLUMN ProjectCode NVARCHAR(30) NOT NULL;
-END;
+GO
+UPDATE ops.Project SET ProjectCode = CONCAT('PRJ-', ProjectKey)
+WHERE ProjectCode IS NULL;
+GO
+ALTER TABLE ops.Project ALTER COLUMN ProjectCode NVARCHAR(30) NOT NULL;
+GO
 IF COL_LENGTH('ops.Project', 'SourceSystem') IS NULL
     ALTER TABLE ops.Project ADD SourceSystem NVARCHAR(30) NOT NULL
         CONSTRAINT DF_Project_Source DEFAULT 'LOCAL_SEED';
