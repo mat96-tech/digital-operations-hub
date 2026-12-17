@@ -7,10 +7,31 @@ CALCULATE (
     ISBLANK ( Deal[ClosedDate] )
 )
 
-Open Pipeline Amount =
+Open Pipeline Amount (Single Currency) =
+IF (
+    HASONEVALUE ( Deal[CurrencyCode] ),
+    CALCULATE (
+        SUM ( Deal[Amount] ),
+        ISBLANK ( Deal[ClosedDate] )
+    ),
+    BLANK ()
+)
+
+Open Deals Without Next Step =
 CALCULATE (
-    SUM ( Deal[Amount] ),
-    ISBLANK ( Deal[ClosedDate] )
+    COUNTROWS ( Deal ),
+    ISBLANK ( Deal[ClosedDate] ),
+    ISBLANK ( Deal[NextStepAt] )
+)
+
+Average First Contact Hours =
+AVERAGEX (
+    FILTER (
+        Deal,
+        NOT ( ISBLANK ( Deal[FirstContactAt] ) )
+            && Deal[FirstContactAt] >= Deal[LeadCreatedAt]
+    ),
+    DATEDIFF ( Deal[LeadCreatedAt], Deal[FirstContactAt], MINUTE ) / 60.0
 )
 
 Active Projects =
@@ -53,8 +74,16 @@ CALCULATE (
     Project[ActualEndDate] <= Project[TargetEndDate]
 )
 
+Completed Projects with Dates =
+CALCULATE (
+    COUNTROWS ( Project ),
+    Project[ProjectStatus] = "Completed",
+    NOT ( ISBLANK ( Project[TargetEndDate] ) ),
+    NOT ( ISBLANK ( Project[ActualEndDate] ) )
+)
+
 On-Time Completion % =
-DIVIDE ( [Projects On Time], [Completed Projects] )
+DIVIDE ( [Projects On Time], [Completed Projects with Dates] )
 
 Average Project Cycle Days =
 AVERAGEX (
@@ -67,6 +96,6 @@ AVERAGEX (
     DATEDIFF ( Project[StartDate], Project[ActualEndDate], DAY )
 )
 
--- Nota: Open Pipeline Amount solo tiene sentido si el informe está filtrado
--- a una única moneda. Para monedas múltiples, usar Deal[CurrencyCode] como
--- segmentador o crear una medida por moneda.
+-- Las tablas deben renombrarse en Power BI como Deal, Project, Document y Task,
+-- o se deben adaptar los nombres de tabla de estas medidas al importar desde SQL Server.
+-- Los importes solo se muestran cuando el filtro deja una única moneda.
