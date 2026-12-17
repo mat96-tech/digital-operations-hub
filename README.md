@@ -73,17 +73,26 @@ El MVP prioriza un flujo completo y demostrable antes que una gran cantidad de f
 digital-operations-hub/
 ├── README.md
 ├── .gitignore
+├── automation/
+│   └── flow-spec.md
 ├── data/
 │   └── sample/
 │       └── README.md
 ├── database/
 │   ├── schema.sql
-│   └── queries.sql
+│   ├── seed.sql
+│   ├── queries.sql
+│   └── README.md
 ├── docs/
 │   ├── architecture.md
-│   └── sop-lead-to-delivery.md
-└── metrics/
-    └── kpi-dictionary.md
+│   ├── sop-lead-to-delivery.md
+│   ├── hubspot-integration.md
+│   └── testing-checklist.md
+├── metrics/
+│   └── kpi-dictionary.md
+└── powerbi/
+    ├── README.md
+    └── measures.dax
 ```
 
 ## 5. Tecnologías previstas
