@@ -15,10 +15,10 @@ BEGIN TRANSACTION;
 SET IDENTITY_INSERT core.Company ON;
 IF NOT EXISTS (SELECT 1 FROM core.Company WHERE CompanyKey = 1)
     INSERT INTO core.Company (CompanyKey, CompanyName, Industry, CountryCode, LeadSource, SourceSystem, ExternalRecordId, CreatedAt)
-    VALUES (1, N'Atlas Consultoría Digital', N'Servicios profesionales', 'AR', N'Referido', N'HUBSPOT', N'62907192644', '2026-12-17T17:37:45');
+    VALUES (1, N'Atlas Consultoría Digital', N'Servicios profesionales', 'AR', N'Referido', N'HUBSPOT', N'62907192644', '2026-12-17T20:37:45');
 IF NOT EXISTS (SELECT 1 FROM core.Company WHERE CompanyKey = 2)
     INSERT INTO core.Company (CompanyKey, CompanyName, Industry, CountryCode, LeadSource, SourceSystem, ExternalRecordId, CreatedAt)
-    VALUES (2, N'Nexo Pyme Servicios', N'Servicios profesionales', 'AR', N'Web', N'HUBSPOT', N'62907009161', '2026-12-17T17:37:46');
+    VALUES (2, N'Nexo Pyme Servicios', N'Servicios profesionales', 'AR', N'Web', N'HUBSPOT', N'62907009161', '2026-12-17T20:37:46');
 IF NOT EXISTS (SELECT 1 FROM core.Company WHERE CompanyKey = 3)
     INSERT INTO core.Company (CompanyKey, CompanyName, Industry, CountryCode, LeadSource, SourceSystem, ExternalRecordId, CreatedAt)
     VALUES (3, N'Marea Retail', N'Comercio minorista', 'AR', N'Evento', N'LOCAL_SEED', NULL, '2026-10-01T12:00:00');
@@ -31,10 +31,10 @@ SET IDENTITY_INSERT core.Company OFF;
 SET IDENTITY_INSERT core.Contact ON;
 IF NOT EXISTS (SELECT 1 FROM core.Contact WHERE ContactKey = 1)
     INSERT INTO core.Contact (ContactKey, CompanyKey, FullName, JobTitle, Email, SourceSystem, ExternalRecordId, CreatedAt)
-    VALUES (1, 1, N'Laura Méndez', N'Directora de Operaciones', NULL, N'HUBSPOT', N'271089893907', '2026-12-17T17:37:50');
+    VALUES (1, 1, N'Laura Méndez', N'Directora de Operaciones', NULL, N'HUBSPOT', N'271089893907', '2026-12-17T20:37:50');
 IF NOT EXISTS (SELECT 1 FROM core.Contact WHERE ContactKey = 2)
     INSERT INTO core.Contact (ContactKey, CompanyKey, FullName, JobTitle, Email, SourceSystem, ExternalRecordId, CreatedAt)
-    VALUES (2, 2, N'Diego Ferrer', N'Responsable de Transformación Digital', NULL, N'HUBSPOT', N'271089873987', '2026-12-17T17:37:51');
+    VALUES (2, 2, N'Diego Ferrer', N'Responsable de Transformación Digital', NULL, N'HUBSPOT', N'271089873987', '2026-12-17T20:37:51');
 IF NOT EXISTS (SELECT 1 FROM core.Contact WHERE ContactKey = 3)
     INSERT INTO core.Contact (ContactKey, CompanyKey, FullName, JobTitle, Email, SourceSystem, ExternalRecordId, CreatedAt)
     VALUES (3, 3, N'Sofía Ríos', N'Gerenta de Operaciones', NULL, N'LOCAL_SEED', NULL, '2026-10-02T12:00:00');
@@ -46,17 +46,17 @@ SET IDENTITY_INSERT core.Contact OFF;
 -- Deals. HubSpot deals remain open in the CRM. Local operational examples are separate.
 SET IDENTITY_INSERT sales.Deal ON;
 IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 1)
-    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
-    VALUES (1, 1, 1, N'Digitalización del circuito documental – Atlas', N'default', N'qualifiedtobuy', NULL, NULL, '2026-12-17T17:37:58', '2026-12-17T18:00:00', '2027-01-20', NULL, '2026-12-19T14:00:00', N'Confirmar alcance y documentación requerida', N'HUBSPOT', N'69990308440');
+    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
+    VALUES (1, 1, 1, N'Digitalización del circuito documental – Atlas', N'default', N'qualifiedtobuy', NULL, NULL, '2026-12-17', '2026-12-17T20:37:58', '2026-12-17T21:00:00', '2027-01-20', NULL, '2026-12-19T17:00:00', N'Confirmar alcance y documentación requerida', N'HUBSPOT', N'69990308440');
 IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 2)
-    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
-    VALUES (2, 2, 2, N'Implementación de CRM y reporting – Nexo', N'default', N'appointmentscheduled', NULL, NULL, '2026-12-17T17:37:59', '2026-12-17T18:30:00', '2027-01-25', NULL, '2026-12-22T15:00:00', N'Realizar reunión de descubrimiento', N'HUBSPOT', N'69990120347');
+    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
+    VALUES (2, 2, 2, N'Implementación de CRM y reporting – Nexo', N'default', N'appointmentscheduled', NULL, NULL, '2026-12-17', '2026-12-17T20:37:59', '2026-12-17T21:30:00', '2027-01-25', NULL, '2026-12-22T18:00:00', N'Realizar reunión de descubrimiento', N'HUBSPOT', N'69990120347');
 IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 3)
-    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
-    VALUES (3, 3, 3, N'Optimización operativa y reporting – Marea', N'demo', N'closedwon', 2500000.00, 'ARS', '2026-10-03T10:00:00', '2026-10-03T11:30:00', '2026-10-20', '2026-10-18', NULL, N'Caso SQL sintético; no existe como registro HubSpot', N'LOCAL_SEED', NULL);
+    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
+    VALUES (3, 3, 3, N'Optimización operativa y reporting – Marea', N'demo', N'closedwon', 2500000.00, 'ARS', '2026-10-03', '2026-10-03T10:00:00', '2026-10-03T11:30:00', '2026-10-20', '2026-10-18', NULL, NULL, N'LOCAL_SEED', NULL);
 IF NOT EXISTS (SELECT 1 FROM sales.Deal WHERE DealKey = 4)
-    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
-    VALUES (4, 4, 4, N'Automatización administrativa – Litoral', N'demo', N'closedwon', 3800.00, 'USD', '2026-09-18T10:00:00', '2026-09-18T12:00:00', '2026-09-30', '2026-09-28', NULL, N'Caso SQL sintético; no existe como registro HubSpot', N'LOCAL_SEED', NULL);
+    INSERT INTO sales.Deal (DealKey, CompanyKey, PrimaryContactKey, DealName, PipelineName, PipelineStage, Amount, CurrencyCode, CreatedDate, LeadCreatedAt, FirstContactAt, ExpectedCloseDate, ClosedDate, NextStepAt, NextStepDescription, SourceSystem, ExternalRecordId)
+    VALUES (4, 4, 4, N'Automatización administrativa – Litoral', N'demo', N'closedwon', 3800.00, 'USD', '2026-09-18', '2026-09-18T10:00:00', '2026-09-18T12:00:00', '2026-09-30', '2026-09-28', NULL, NULL, N'LOCAL_SEED', NULL);
 SET IDENTITY_INSERT sales.Deal OFF;
 
 -- Projects
@@ -111,10 +111,10 @@ SET IDENTITY_INSERT ops.Task OFF;
 SET IDENTITY_INSERT ops.ActivityLog ON;
 IF NOT EXISTS (SELECT 1 FROM ops.ActivityLog WHERE ActivityKey = 1)
     INSERT INTO ops.ActivityLog (ActivityKey, EntityType, EntityKey, ActivityType, ActivityAt, Actor, Details)
-    VALUES (1, N'DEAL', 1, N'LeadCreated', '2026-12-17T17:37:58', N'Sistema demo', N'Registro ficticio de HubSpot');
+    VALUES (1, N'DEAL', 1, N'LeadCreated', '2026-12-17T20:37:58', N'Sistema demo', N'Registro ficticio de HubSpot');
 IF NOT EXISTS (SELECT 1 FROM ops.ActivityLog WHERE ActivityKey = 2)
     INSERT INTO ops.ActivityLog (ActivityKey, EntityType, EntityKey, ActivityType, ActivityAt, Actor, Details)
-    VALUES (2, N'DEAL', 2, N'LeadCreated', '2026-12-17T17:37:59', N'Sistema demo', N'Registro ficticio de HubSpot');
+    VALUES (2, N'DEAL', 2, N'LeadCreated', '2026-12-17T20:37:59', N'Sistema demo', N'Registro ficticio de HubSpot');
 IF NOT EXISTS (SELECT 1 FROM ops.ActivityLog WHERE ActivityKey = 3)
     INSERT INTO ops.ActivityLog (ActivityKey, EntityType, EntityKey, ActivityType, ActivityAt, Actor, Details)
     VALUES (3, N'PROJECT', 1, N'ProjectStarted', '2026-10-20T12:00:00', N'Operaciones', N'Inicio de caso sintético');
