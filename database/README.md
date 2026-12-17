@@ -16,7 +16,7 @@ No ejecutar estos scripts en una base productiva ni en bases de empleadores/clie
 
 ## Datos y trazabilidad
 - Atlas, Nexo, Laura, Diego y los dos negocios relacionados corresponden a los seis registros ficticios creados previamente en el portal privado de HubSpot. Sus IDs externos se conservan en `ExternalRecordId` para una futura reconciliación.
-- Marea Retail, Litoral Gestión, los negocios cerrados y los proyectos asociados son datos locales de demostración. No existen en HubSpot ni se sincronizan.
+- Marea Retail, Litoral Gestión, sus oportunidades (incluida una abierta sin próximo paso) y los proyectos asociados son datos locales de demostración. No existen en HubSpot ni se sincronizan.
 - Los importes de Marea y Litoral son inventados. Están expresados en ARS y USD respectivamente: los informes deben agrupar por moneda y no sumarlos.
 - No hay correos, teléfonos, adjuntos ni datos personales reales en el conjunto.
 
