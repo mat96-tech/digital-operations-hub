@@ -2,7 +2,7 @@
 
 ## Repositorio
 - [x] Workflow de GitHub Actions configurado para validar los artefactos en cada push y pull request.
-- [ ] Confirmar resultado de la primera ejecución del workflow.
+- [x] Confirmar resultado satisfactorio de la primera ejecución del workflow (7 tests aprobados).
 - [x] Repositorio privado y accesible mediante la integración.
 - [x] README y estructura inicial versionados.
 - [x] Reglas para no versionar secretos ni archivos locales de Power BI.
