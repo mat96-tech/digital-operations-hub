@@ -18,7 +18,7 @@ El proyecto utiliza los seis IDs externos para reconocer estos registros en el c
 - No se modificaron registros de muestra existentes.
 - No se modificó el pipeline predeterminado ni sus etapas.
 - No se crearon más objetos, propiedades personalizadas, asociaciones ni workflows.
-- Los proyectos, documentos, tareas y actividades de muestra son SQL local, no registros de HubSpot.
+- Los proyectos, documentos, tareas, actividades y el tercer negocio local de prueba son SQL local, no registros de HubSpot.
 - No se ha guardado ningún token o secreto de API en GitHub.
 
 ## Diseño recomendado para una futura sincronización
