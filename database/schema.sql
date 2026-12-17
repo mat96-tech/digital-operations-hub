@@ -101,3 +101,98 @@ CREATE INDEX IX_Project_Status_TargetEndDate ON ops.Project(ProjectStatus, Targe
 CREATE INDEX IX_Document_Project_Status ON ops.Document(ProjectKey, DocumentStatus);
 CREATE INDEX IX_ActivityLog_Entity ON ops.ActivityLog(EntityType, EntityKey, ActivityAt);
 GO
+
+
+/*
+v0.2 — extensión del esquema para el MVP.
+Ejecutar una vez después de la sección de creación inicial de tablas y antes
+de database/seed.sql. Se incluyen comprobaciones para volver a ejecutar esta
+extensión sin intentar agregar columnas existentes.
+*/
+
+IF COL_LENGTH('core.Company', 'SourceSystem') IS NULL
+    ALTER TABLE core.Company ADD SourceSystem NVARCHAR(30) NOT NULL
+        CONSTRAINT DF_Company_Source DEFAULT 'LOCAL_SEED';
+IF COL_LENGTH('core.Company', 'ExternalRecordId') IS NULL
+    ALTER TABLE core.Company ADD ExternalRecordId NVARCHAR(100) NULL;
+GO
+
+IF COL_LENGTH('core.Contact', 'SourceSystem') IS NULL
+    ALTER TABLE core.Contact ADD SourceSystem NVARCHAR(30) NOT NULL
+        CONSTRAINT DF_Contact_Source DEFAULT 'LOCAL_SEED';
+IF COL_LENGTH('core.Contact', 'ExternalRecordId') IS NULL
+    ALTER TABLE core.Contact ADD ExternalRecordId NVARCHAR(100) NULL;
+GO
+
+IF COL_LENGTH('sales.Deal', 'PipelineName') IS NULL
+    ALTER TABLE sales.Deal ADD PipelineName NVARCHAR(80) NOT NULL
+        CONSTRAINT DF_Deal_Pipeline DEFAULT 'default';
+IF COL_LENGTH('sales.Deal', 'LeadCreatedAt') IS NULL
+BEGIN
+    ALTER TABLE sales.Deal ADD LeadCreatedAt DATETIME2(0) NULL;
+    UPDATE sales.Deal SET LeadCreatedAt = CAST(CreatedDate AS DATETIME2(0))
+    WHERE LeadCreatedAt IS NULL;
+    ALTER TABLE sales.Deal ALTER COLUMN LeadCreatedAt DATETIME2(0) NOT NULL;
+END;
+IF COL_LENGTH('sales.Deal', 'FirstContactAt') IS NULL
+    ALTER TABLE sales.Deal ADD FirstContactAt DATETIME2(0) NULL;
+IF COL_LENGTH('sales.Deal', 'NextStepAt') IS NULL
+    ALTER TABLE sales.Deal ADD NextStepAt DATETIME2(0) NULL;
+IF COL_LENGTH('sales.Deal', 'NextStepDescription') IS NULL
+    ALTER TABLE sales.Deal ADD NextStepDescription NVARCHAR(250) NULL;
+IF COL_LENGTH('sales.Deal', 'SourceSystem') IS NULL
+    ALTER TABLE sales.Deal ADD SourceSystem NVARCHAR(30) NOT NULL
+        CONSTRAINT DF_Deal_Source DEFAULT 'LOCAL_SEED';
+IF COL_LENGTH('sales.Deal', 'ExternalRecordId') IS NULL
+    ALTER TABLE sales.Deal ADD ExternalRecordId NVARCHAR(100) NULL;
+GO
+
+IF COL_LENGTH('ops.Project', 'ProjectCode') IS NULL
+BEGIN
+    ALTER TABLE ops.Project ADD ProjectCode NVARCHAR(30) NULL;
+    UPDATE ops.Project SET ProjectCode = CONCAT('PRJ-', ProjectKey)
+    WHERE ProjectCode IS NULL;
+    ALTER TABLE ops.Project ALTER COLUMN ProjectCode NVARCHAR(30) NOT NULL;
+END;
+IF COL_LENGTH('ops.Project', 'SourceSystem') IS NULL
+    ALTER TABLE ops.Project ADD SourceSystem NVARCHAR(30) NOT NULL
+        CONSTRAINT DF_Project_Source DEFAULT 'LOCAL_SEED';
+IF COL_LENGTH('ops.Project', 'ExternalRecordId') IS NULL
+    ALTER TABLE ops.Project ADD ExternalRecordId NVARCHAR(100) NULL;
+GO
+
+IF COL_LENGTH('ops.Document', 'DueDate') IS NULL
+    ALTER TABLE ops.Document ADD DueDate DATE NULL;
+GO
+
+IF OBJECT_ID(N'ops.Task', N'U') IS NULL
+BEGIN
+    CREATE TABLE ops.Task (
+        TaskKey          INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Task PRIMARY KEY,
+        ProjectKey       INT NOT NULL,
+        TaskName         NVARCHAR(180) NOT NULL,
+        TaskStatus       NVARCHAR(30) NOT NULL,
+        AssignedTo       NVARCHAR(120) NULL,
+        DueDate          DATE NULL,
+        CompletedAt      DATETIME2(0) NULL,
+        CONSTRAINT FK_Task_Project FOREIGN KEY (ProjectKey) REFERENCES ops.Project(ProjectKey),
+        CONSTRAINT CK_Task_Status CHECK (TaskStatus IN
+            ('Pending', 'InProgress', 'Blocked', 'Completed', 'Cancelled'))
+    );
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UX_Company_Source_External' AND object_id = OBJECT_ID('core.Company'))
+    CREATE UNIQUE INDEX UX_Company_Source_External ON core.Company(SourceSystem, ExternalRecordId)
+    WHERE ExternalRecordId IS NOT NULL;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UX_Contact_Source_External' AND object_id = OBJECT_ID('core.Contact'))
+    CREATE UNIQUE INDEX UX_Contact_Source_External ON core.Contact(SourceSystem, ExternalRecordId)
+    WHERE ExternalRecordId IS NOT NULL;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UX_Deal_Source_External' AND object_id = OBJECT_ID('sales.Deal'))
+    CREATE UNIQUE INDEX UX_Deal_Source_External ON sales.Deal(SourceSystem, ExternalRecordId)
+    WHERE ExternalRecordId IS NOT NULL;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UX_Project_ProjectCode' AND object_id = OBJECT_ID('ops.Project'))
+    CREATE UNIQUE INDEX UX_Project_ProjectCode ON ops.Project(ProjectCode);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Task_Project_Status_DueDate' AND object_id = OBJECT_ID('ops.Task'))
+    CREATE INDEX IX_Task_Project_Status_DueDate ON ops.Task(ProjectKey, TaskStatus, DueDate);
+GO
