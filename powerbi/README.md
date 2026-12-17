@@ -38,12 +38,20 @@ Las relaciones de Contacto–Negocio y Negocio–Proyecto se dejan inactivas por
 
 Dejar `ActivityLog` sin relación directa en el MVP: `EntityType` y `EntityKey` forman una referencia polimórfica, no una clave foránea única. No unir registros por nombres ni por IDs externos de HubSpot.
 
-## Páginas del informe
+## Especificación de páginas y visualizaciones
 
-1. **Overview:** negocios abiertos, proyectos activos, tareas vencidas y documentos pendientes; incluir filtros por `SourceSystem` y período.
-2. **Revenue Operations:** negocios abiertos por pipeline y etapa; mostrar importes separados por `CurrencyCode`, nunca sumados entre monedas.
-3. **Delivery Operations:** proyectos por estado y responsable, porcentaje de finalización a tiempo y días de ciclo.
-4. **Document Control:** documentos por estado y proyecto, con pendientes y observados visibles.
+| Página | Visual | Campos o medidas |
+|---|---|---|
+| Overview | Tarjetas KPI | `Open Deals`, `Active Projects`, `Overdue Tasks`, `Outstanding Documents` |
+| Overview | Barras de negocios por etapa | Eje: `Deal[PipelineStage]`; valor: `Open Deals`; leyenda: `Deal[SourceSystem]` |
+| Overview | Tabla de seguimiento | `DealName`, empresa, etapa, `NextStepAt`, `NextStepDescription`; filtrar negocios abiertos sin próximo paso |
+| Revenue Operations | Matriz de pipeline | Filas: `PipelineName`, `PipelineStage`; columnas: `CurrencyCode`; valor: `Open Pipeline Amount (Single Currency)` |
+| Revenue Operations | Tarjetas de respuesta | `Average First Contact Hours`, `Open Deals Without Next Step` |
+| Delivery Operations | Tarjetas KPI | `Active Projects`, `On-Time Completion %`, `Average Project Cycle Days`, `Open Tasks` |
+| Delivery Operations | Tabla de proyectos | `ProjectName`, `CompanyName`, `ProjectStatus`, `OwnerName`, `StartDate`, `TargetEndDate`, `ActualEndDate` |
+| Document Control | Tabla de documentos | Empresa, proyecto, `DocumentType`, `DocumentStatus`, `DueDate`, `ReceivedAt`, `ReviewedAt` |
+
+Agregar filtros de `SourceSystem` en las páginas donde se mezclen datos de origen. Para fechas, usar el campo correspondiente a la página; un filtro de período común para Deal, Project y Task requiere una tabla calendario y sus relaciones, que quedan fuera del modelo inicial.
 
 Mostrar siempre el período y los filtros aplicados. Los registros con `SourceSystem = LOCAL_SEED` son escenarios sintéticos locales; no existen en HubSpot. Los registros `HUBSPOT` también pertenecen al caso de demostración.
 
