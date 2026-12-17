@@ -16,6 +16,7 @@
 - Diseño de alerta de oportunidades abiertas sin próximo paso.
 - Documentación de integración y límites de escritura en HubSpot.
 - Pruebas Python de integridad de artefactos y workflow de GitHub Actions.
+- Borradores de caso de estudio en español e inglés, con límites y resultados pendientes explícitos.
 
 ## HubSpot
 
@@ -25,7 +26,7 @@ El seed SQL incorpora esos seis IDs externos y añade registros locales adiciona
 
 ## Evidencia de CI
 
-La primera ejecución del workflow **Project asset validation** terminó correctamente: [ver ejecución de GitHub Actions](https://github.com/mat96-tech/digital-operations-hub/actions/runs/50155641430).
+La ejecución ampliada del workflow **Project asset validation** terminó correctamente con 10 tests aprobados: [ver ejecución de GitHub Actions](https://github.com/mat96-tech/digital-operations-hub/actions/runs/50155876126).
 
 La validación es estática: comprueba que los artefactos estén presentes y que determinadas reglas del proyecto se mantengan. No equivale a ejecutar el SQL contra una instancia real de SQL Server.
 
