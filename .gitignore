@@ -1,0 +1,32 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local exports and real customer data
+data/private/
+data/exports/
+exports/
+*.xlsx
+*.xls
+*.csv.tmp
+
+# Power BI binary files (publish selected artifacts only when reviewed)
+*.pbix
+*.pbit
+
+# Local databases and backups
+*.mdf
+*.ldf
+*.bak
+*.db
+*.sqlite
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
