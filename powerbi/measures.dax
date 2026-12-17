@@ -1,0 +1,72 @@
+-- Digital Operations Hub — medidas iniciales DAX
+-- Crear estas medidas una por una en la tabla correspondiente o en una tabla Measures.
+
+Open Deals =
+CALCULATE (
+    COUNTROWS ( Deal ),
+    ISBLANK ( Deal[ClosedDate] )
+)
+
+Open Pipeline Amount =
+CALCULATE (
+    SUM ( Deal[Amount] ),
+    ISBLANK ( Deal[ClosedDate] )
+)
+
+Active Projects =
+CALCULATE (
+    COUNTROWS ( Project ),
+    NOT ( Project[ProjectStatus] IN { "Completed", "Cancelled" } )
+)
+
+Outstanding Documents =
+CALCULATE (
+    COUNTROWS ( Document ),
+    Document[DocumentStatus] IN { "Pending", "Observed" }
+)
+
+Open Tasks =
+CALCULATE (
+    COUNTROWS ( Task ),
+    Task[TaskStatus] IN { "Pending", "InProgress", "Blocked" }
+)
+
+Overdue Tasks =
+CALCULATE (
+    COUNTROWS ( Task ),
+    Task[DueDate] < TODAY (),
+    NOT ( Task[TaskStatus] IN { "Completed", "Cancelled" } )
+)
+
+Completed Projects =
+CALCULATE (
+    COUNTROWS ( Project ),
+    Project[ProjectStatus] = "Completed"
+)
+
+Projects On Time =
+CALCULATE (
+    COUNTROWS ( Project ),
+    Project[ProjectStatus] = "Completed",
+    NOT ( ISBLANK ( Project[TargetEndDate] ) ),
+    NOT ( ISBLANK ( Project[ActualEndDate] ) ),
+    Project[ActualEndDate] <= Project[TargetEndDate]
+)
+
+On-Time Completion % =
+DIVIDE ( [Projects On Time], [Completed Projects] )
+
+Average Project Cycle Days =
+AVERAGEX (
+    FILTER (
+        Project,
+        Project[ProjectStatus] = "Completed"
+            && NOT ( ISBLANK ( Project[StartDate] ) )
+            && NOT ( ISBLANK ( Project[ActualEndDate] ) )
+    ),
+    DATEDIFF ( Project[StartDate], Project[ActualEndDate], DAY )
+)
+
+-- Nota: Open Pipeline Amount solo tiene sentido si el informe está filtrado
+-- a una única moneda. Para monedas múltiples, usar Deal[CurrencyCode] como
+-- segmentador o crear una medida por moneda.
