@@ -12,10 +12,12 @@ El conjunto de datos inicial está centralizado en `database/seed.sql` para pres
 ## Datos cargados
 - 4 empresas
 - 4 contactos
-- 4 negocios
+- 5 negocios
 - 2 proyectos
 - 5 documentos
 - 5 tareas
 - 5 eventos de actividad
 
 Los scripts se pueden ejecutar desde SQL Server Management Studio siguiendo `database/README.md`.
+
+El negocio local de Litoral con etapa `qualifiedtobuy` y `NextStepAt` vacío es un registro de prueba para la especificación de alertas de `automation/flow-spec.md`.
