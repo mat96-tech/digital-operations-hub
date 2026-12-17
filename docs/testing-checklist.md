@@ -10,7 +10,7 @@
 - [ ] Crear la base local `DigitalOperationsHub`.
 - [ ] Ejecutar `database/schema.sql`.
 - [ ] Ejecutar `database/seed.sql`.
-- [ ] Confirmar 4 empresas, 4 contactos, 4 negocios, 2 proyectos, 5 documentos y 5 tareas.
+- [ ] Confirmar 4 empresas, 4 contactos, 5 negocios, 2 proyectos, 5 documentos y 5 tareas.
 - [ ] Ejecutar `database/queries.sql` y revisar que no haya errores.
 - [ ] Validar importes por moneda y fechas de corte.
 
@@ -30,7 +30,7 @@
 ## Power Automate
 - [ ] Elegir y conectar origen autorizado (HubSpot o SQL Server).
 - [ ] Crear el flujo siguiendo `automation/flow-spec.md`.
-- [ ] Probar alertas y control de duplicados.
+- [ ] Probar que el negocio local de Litoral sin próximo paso genera una alerta y que no se duplica en el mismo día.
 - [ ] Verificar que el flujo no actualiza etapas ni cierra negocios.
 
 ## Portfolio
