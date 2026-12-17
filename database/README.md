@@ -1,7 +1,7 @@
 # Base de datos — SQL Server
 
 ## Archivos
-- `schema.sql`: crea los esquemas y tablas; puede ejecutarse más de una vez.
+- `schema.sql`: crea los esquemas y tablas; incluye comprobaciones para las extensiones v0.2; ejecutar inicialmente sobre una base vacía.
 - `seed.sql`: inserta datos sintéticos con claves conocidas; solo inserta claves ausentes.
 - `queries.sql`: consultas de control y KPI iniciales.
 
