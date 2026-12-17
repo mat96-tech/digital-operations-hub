@@ -11,7 +11,9 @@ IF SCHEMA_ID('sales') IS NULL EXEC('CREATE SCHEMA sales');
 IF SCHEMA_ID('ops') IS NULL EXEC('CREATE SCHEMA ops');
 GO
 
-CREATE TABLE core.Company (
+IF OBJECT_ID(N'core.Company', N'U') IS NULL
+BEGIN
+    CREATE TABLE core.Company (
     CompanyKey       INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Company PRIMARY KEY,
     CompanyName      NVARCHAR(160) NOT NULL,
     Industry         NVARCHAR(100) NULL,
@@ -19,10 +21,13 @@ CREATE TABLE core.Company (
     LeadSource       NVARCHAR(80) NULL,
     CreatedAt        DATETIME2(0) NOT NULL CONSTRAINT DF_Company_CreatedAt DEFAULT SYSUTCDATETIME(),
     IsActive         BIT NOT NULL CONSTRAINT DF_Company_IsActive DEFAULT 1
-);
-GO
+    );
+END;
+GOO
 
-CREATE TABLE core.Contact (
+IF OBJECT_ID(N'core.Contact', N'U') IS NULL
+BEGIN
+    CREATE TABLE core.Contact (
     ContactKey       INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Contact PRIMARY KEY,
     CompanyKey       INT NOT NULL,
     FullName         NVARCHAR(160) NOT NULL,
@@ -30,10 +35,13 @@ CREATE TABLE core.Contact (
     Email            NVARCHAR(254) NULL,
     CreatedAt        DATETIME2(0) NOT NULL CONSTRAINT DF_Contact_CreatedAt DEFAULT SYSUTCDATETIME(),
     CONSTRAINT FK_Contact_Company FOREIGN KEY (CompanyKey) REFERENCES core.Company(CompanyKey)
-);
-GO
+    );
+END;
+GOO
 
-CREATE TABLE sales.Deal (
+IF OBJECT_ID(N'sales.Deal', N'U') IS NULL
+BEGIN
+    CREATE TABLE sales.Deal (
     DealKey          INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Deal PRIMARY KEY,
     CompanyKey       INT NOT NULL,
     PrimaryContactKey INT NULL,
@@ -48,10 +56,13 @@ CREATE TABLE sales.Deal (
     CONSTRAINT FK_Deal_Company FOREIGN KEY (CompanyKey) REFERENCES core.Company(CompanyKey),
     CONSTRAINT FK_Deal_Contact FOREIGN KEY (PrimaryContactKey) REFERENCES core.Contact(ContactKey),
     CONSTRAINT CK_Deal_Amount CHECK (Amount IS NULL OR Amount >= 0)
-);
-GO
+    );
+END;
+GOO
 
-CREATE TABLE ops.Project (
+IF OBJECT_ID(N'ops.Project', N'U') IS NULL
+BEGIN
+    CREATE TABLE ops.Project (
     ProjectKey       INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Project PRIMARY KEY,
     DealKey          INT NULL,
     CompanyKey       INT NOT NULL,
@@ -66,10 +77,13 @@ CREATE TABLE ops.Project (
     CONSTRAINT FK_Project_Company FOREIGN KEY (CompanyKey) REFERENCES core.Company(CompanyKey),
     CONSTRAINT CK_Project_Status CHECK (ProjectStatus IN
         ('NotStarted', 'InProgress', 'OnHold', 'InReview', 'Completed', 'Cancelled'))
-);
-GO
+    );
+END;
+GOO
 
-CREATE TABLE ops.Document (
+IF OBJECT_ID(N'ops.Document', N'U') IS NULL
+BEGIN
+    CREATE TABLE ops.Document (
     DocumentKey      INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Document PRIMARY KEY,
     ProjectKey       INT NOT NULL,
     DocumentType     NVARCHAR(80) NOT NULL,
@@ -81,10 +95,13 @@ CREATE TABLE ops.Document (
     CONSTRAINT FK_Document_Project FOREIGN KEY (ProjectKey) REFERENCES ops.Project(ProjectKey),
     CONSTRAINT CK_Document_Status CHECK (DocumentStatus IN
         ('Pending', 'Received', 'InReview', 'Observed', 'Approved', 'NotRequired'))
-);
-GO
+    );
+END;
+GOO
 
-CREATE TABLE ops.ActivityLog (
+IF OBJECT_ID(N'ops.ActivityLog', N'U') IS NULL
+BEGIN
+    CREATE TABLE ops.ActivityLog (
     ActivityKey      BIGINT IDENTITY(1,1) NOT NULL CONSTRAINT PK_ActivityLog PRIMARY KEY,
     EntityType       NVARCHAR(40) NOT NULL,
     EntityKey        INT NOT NULL,
@@ -92,14 +109,20 @@ CREATE TABLE ops.ActivityLog (
     ActivityAt       DATETIME2(0) NOT NULL CONSTRAINT DF_ActivityLog_ActivityAt DEFAULT SYSUTCDATETIME(),
     Actor            NVARCHAR(120) NULL,
     Details          NVARCHAR(1000) NULL
-);
-GO
+    );
+END;
+GOO
 
-CREATE INDEX IX_Contact_CompanyKey ON core.Contact(CompanyKey);
-CREATE INDEX IX_Deal_CompanyKey_Stage ON sales.Deal(CompanyKey, PipelineStage);
-CREATE INDEX IX_Project_Status_TargetEndDate ON ops.Project(ProjectStatus, TargetEndDate);
-CREATE INDEX IX_Document_Project_Status ON ops.Document(ProjectKey, DocumentStatus);
-CREATE INDEX IX_ActivityLog_Entity ON ops.ActivityLog(EntityType, EntityKey, ActivityAt);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Contact_CompanyKey' AND object_id = OBJECT_ID('core.Contact'))
+    CREATE INDEX IX_Contact_CompanyKey ON core.Contact(CompanyKey);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Deal_CompanyKey_Stage' AND object_id = OBJECT_ID('sales.Deal'))
+    CREATE INDEX IX_Deal_CompanyKey_Stage ON sales.Deal(CompanyKey, PipelineStage);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Project_Status_TargetEndDate' AND object_id = OBJECT_ID('ops.Project'))
+    CREATE INDEX IX_Project_Status_TargetEndDate ON ops.Project(ProjectStatus, TargetEndDate);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Document_Project_Status' AND object_id = OBJECT_ID('ops.Document'))
+    CREATE INDEX IX_Document_Project_Status ON ops.Document(ProjectKey, DocumentStatus);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_ActivityLog_Entity' AND object_id = OBJECT_ID('ops.ActivityLog'))
+    CREATE INDEX IX_ActivityLog_Entity ON ops.ActivityLog(EntityType, EntityKey, ActivityAt);
 GO
 
 
