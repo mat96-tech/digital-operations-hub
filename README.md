@@ -1,0 +1,132 @@
+# Digital Operations Hub
+
+**Caso de estudio independiente | Operaciones digitales, RevOps, automatización y BI**
+
+Digital Operations Hub es un proyecto de portfolio que modela cómo una consultora digital ficticia puede ordenar su operación comercial y de entrega: desde la entrada de un potencial cliente hasta el seguimiento del proyecto y el análisis de resultados.
+
+El objetivo es demostrar competencias aplicadas en **CRM y Revenue Operations, gestión de procesos, datos, SQL, automatización y Business Intelligence**, con un alcance acotado y documentación verificable.
+
+> **Naturaleza del proyecto:** caso de estudio personal e independiente. Las organizaciones, contactos, operaciones y métricas de demostración son ficticios o sintéticos. No representa trabajo realizado para un empleador o cliente real ni utiliza información confidencial de experiencias anteriores.
+
+## 1. Problema que aborda
+
+Una consultora pequeña recibe solicitudes de empresas, pero trabaja con información dispersa: contactos sin seguimiento uniforme, documentos en distintos lugares, poca visibilidad sobre el estado de cada oportunidad y reportes manuales.
+
+El proyecto propone un flujo único y trazable:
+
+1. Registrar y calificar oportunidades en HubSpot.
+2. Asociar empresas, contactos y negocios.
+3. Convertir oportunidades ganadas en proyectos operativos.
+4. Registrar documentos, responsables, estados y fechas.
+5. Consolidar datos estructurados en SQL Server.
+6. Analizar el desempeño mediante Power BI.
+7. Incorporar automatizaciones con validación humana en los pasos sensibles.
+
+## 2. Arquitectura funcional
+
+```text
+Captación / formulario
+        |
+        v
+HubSpot CRM
+Empresas - Contactos - Negocios
+        |
+        v
+Calificación y seguimiento
+        |
+        v
+Proyecto operativo
+        |
+        +------> Documentos y checklist
+        |             |
+        |             v
+        |       Clasificación asistida
+        |       + validación humana
+        |
+        v
+Base de datos SQL Server
+        |
+        v
+Power BI
+Pipeline - Operaciones - SLA - Calidad
+```
+
+HubSpot funciona como sistema de registro comercial. SQL Server se utiliza para practicar modelado y consultas analíticas; Power BI, para convertir esos datos en indicadores. La automatización se incorporará de forma incremental. No se presupone que todas las conexiones estén activas desde el inicio.
+
+## 3. Alcance del MVP
+
+| Módulo | Resultado esperado |
+|---|---|
+| CRM / RevOps | Empresas, contactos, negocios, etapas y criterios de seguimiento |
+| Operaciones | Flujo de proyectos, responsables, documentos y estados |
+| Datos | Modelo relacional en SQL Server y conjunto de datos sintético |
+| SQL | Consultas para pipeline, tiempos, carga operativa y calidad |
+| Automatización | Un flujo demostrable con registro de errores y validación humana |
+| BI | Dashboard con KPI comerciales y operativos |
+| Documentación | Mapa de proceso, SOP, diccionario de métricas y guía de uso |
+
+El MVP prioriza un flujo completo y demostrable antes que una gran cantidad de funciones.
+
+## 4. Estructura del repositorio
+
+```text
+digital-operations-hub/
+├── README.md
+├── .gitignore
+├── data/
+│   └── sample/
+│       └── README.md
+├── database/
+│   ├── schema.sql
+│   └── queries.sql
+├── docs/
+│   ├── architecture.md
+│   └── sop-lead-to-delivery.md
+└── metrics/
+    └── kpi-dictionary.md
+```
+
+## 5. Tecnologías previstas
+
+- **HubSpot CRM:** gestión de empresas, contactos y negocios.
+- **SQL Server:** almacenamiento relacional y consultas.
+- **Power BI Desktop:** modelo analítico y visualización.
+- **Power Automate:** automatización de tareas y notificaciones.
+- **GitHub:** control de versiones y documentación.
+
+Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso. No se requiere desarrollar una aplicación web propia.
+
+## 6. Datos y privacidad
+
+- Los archivos de `data/sample/` contienen exclusivamente datos sintéticos.
+- No subir contraseñas, tokens, claves API, datos personales reales ni exportaciones privadas de CRM.
+- Los valores económicos y fechas sintéticos sirven para probar consultas; no deben copiarse a registros de HubSpot como si fueran datos reales.
+- Los identificadores internos de la base SQL no son identificadores de HubSpot.
+- Antes de publicar capturas, revisar que no aparezcan datos personales, correos, identificadores sensibles o información de cuentas.
+
+## 7. Puesta en marcha
+
+1. Revisar el modelo de datos en `database/schema.sql`.
+2. Ejecutar el script en una instancia local de SQL Server.
+3. Cargar el conjunto sintético documentado en `data/sample/`.
+4. Ejecutar y adaptar las consultas de `database/queries.sql`.
+5. Configurar el CRM de demostración en HubSpot, sin alterar propiedades o pipelines existentes sin una decisión explícita.
+6. Construir el informe en Power BI a partir de la base local.
+7. Documentar una automatización y probarla con datos ficticios.
+
+## 8. Criterios de aceptación del MVP
+
+- El flujo desde lead hasta entrega está documentado.
+- Las entidades principales están relacionadas mediante claves.
+- Las consultas SQL devuelven indicadores reproducibles.
+- El dashboard muestra métricas con definiciones y filtros claros.
+- Existe al menos una automatización probada, con manejo de excepciones.
+- Se puede explicar qué parte está implementada y qué parte es una propuesta de diseño.
+
+## 9. Estado
+
+**Fase actual: estructura y diseño inicial.** La documentación y los scripts iniciales se irán completando y validando a medida que se construyan los componentes en HubSpot, SQL Server, Power Automate y Power BI.
+
+---
+
+*Proyecto de portfolio personal. Datos de demostración ficticios.*
