@@ -23,6 +23,8 @@ class TestDigitalOperationsHubAssets(unittest.TestCase):
             "powerbi/README.md",
             "powerbi/measures.dax",
             "automation/flow-spec.md",
+            "portfolio/case-study-es.md",
+            "portfolio/case-study-en.md",
         ):
             self.read(path)
 
@@ -96,6 +98,13 @@ class TestDigitalOperationsHubAssets(unittest.TestCase):
         readme = self.read("README.md")
         for folder in ("automation/", "database/", "docs/", "powerbi/", "metrics/"):
             self.assertIn(folder, readme)
+
+
+    def test_portfolio_drafts_disclose_unmeasured_outcomes(self):
+        spanish = self.read("portfolio/case-study-es.md")
+        english = self.read("portfolio/case-study-en.md")
+        self.assertIn("No se han medido", spanish)
+        self.assertIn("No real operational improvements", english)
 
 
 if __name__ == "__main__":
