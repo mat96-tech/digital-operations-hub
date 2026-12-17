@@ -8,11 +8,15 @@ CALCULATE (
 )
 
 Open Pipeline Amount (Single Currency) =
+VAR SelectedCurrency = SELECTEDVALUE ( Deal[CurrencyCode] )
+RETURN
 IF (
-    HASONEVALUE ( Deal[CurrencyCode] ),
+    HASONEVALUE ( Deal[CurrencyCode] )
+        && NOT ISBLANK ( SelectedCurrency ),
     CALCULATE (
         SUM ( Deal[Amount] ),
-        ISBLANK ( Deal[ClosedDate] )
+        ISBLANK ( Deal[ClosedDate] ),
+        NOT ISBLANK ( Deal[CurrencyCode] )
     ),
     BLANK ()
 )
@@ -96,6 +100,4 @@ AVERAGEX (
     DATEDIFF ( Project[StartDate], Project[ActualEndDate], DAY )
 )
 
--- Las tablas deben renombrarse en Power BI como Deal, Project, Document y Task,
--- o se deben adaptar los nombres de tabla de estas medidas al importar desde SQL Server.
--- Los importes solo se muestran cuando el filtro deja una única moneda.
+-- Los importes de pipeline se devuelven solo si el contexto contiene una moneda única no vacía.
