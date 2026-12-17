@@ -26,7 +26,7 @@ El seed SQL incorpora esos seis IDs externos y añade registros locales adiciona
 
 ## Evidencia de CI
 
-La ejecución ampliada del workflow **Project asset validation** terminó correctamente con 10 tests aprobados: [ver ejecución de GitHub Actions](https://github.com/mat96-tech/digital-operations-hub/actions/runs/50155876126).
+La ejecución ampliada del workflow **Project asset validation** terminó correctamente con 11 tests aprobados: [ver ejecución de GitHub Actions](https://github.com/mat96-tech/digital-operations-hub/actions/runs/50156144235).
 
 La validación es estática: comprueba que los artefactos estén presentes y que determinadas reglas del proyecto se mantengan. No equivale a ejecutar el SQL contra una instancia real de SQL Server.
 
