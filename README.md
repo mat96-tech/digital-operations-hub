@@ -87,12 +87,18 @@ digital-operations-hub/
 │   ├── architecture.md
 │   ├── sop-lead-to-delivery.md
 │   ├── hubspot-integration.md
+│   ├── implementation-status.md
 │   └── testing-checklist.md
 ├── metrics/
 │   └── kpi-dictionary.md
-└── powerbi/
-    ├── README.md
-    └── measures.dax
+├── powerbi/
+│   ├── README.md
+│   └── measures.dax
+├── tests/
+│   └── test_project_assets.py
+└── .github/
+    └── workflows/
+        └── project-validation.yml
 ```
 
 ## 5. Tecnologías previstas
@@ -117,7 +123,7 @@ Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso
 
 1. Revisar el modelo de datos en `database/schema.sql`.
 2. Ejecutar el script en una instancia local de SQL Server.
-3. Cargar el conjunto sintético documentado en `data/sample/`.
+3. Ejecutar `database/seed.sql` para cargar el conjunto sintético documentado en `data/sample/README.md`.
 4. Ejecutar y adaptar las consultas de `database/queries.sql`.
 5. Configurar el CRM de demostración en HubSpot, sin alterar propiedades o pipelines existentes sin una decisión explícita.
 6. Construir el informe en Power BI a partir de la base local.
@@ -149,5 +155,10 @@ Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso
 - `automation/flow-spec.md`: diseño de alerta de oportunidades sin próximo paso.
 - `docs/hubspot-integration.md`: mapeo y límites de integración con el CRM.
 - `docs/testing-checklist.md`: pasos de validación y criterios de aceptación.
+- `docs/implementation-status.md`: estado actual, evidencia y tareas bloqueadas.
+- `.github/workflows/project-validation.yml` y `tests/test_project_assets.py`: validación automática de los artefactos versionados.
 
 Los seis registros de HubSpot son los únicos registros CRM creados para el caso hasta ahora. Los escenarios adicionales de Marea Retail y Litoral Gestión existen exclusivamente en el seed SQL.
+
+
+El workflow de validación ejecuta pruebas estáticas en cada push y pull request. No sustituye la ejecución de los scripts en SQL Server ni la validación del PBIX y del flujo de Power Automate.
