@@ -96,6 +96,9 @@ digital-operations-hub/
 │   └── measures.dax
 ├── tests/
 │   └── test_project_assets.py
+├── portfolio/
+│   ├── case-study-es.md
+│   └── case-study-en.md
 └── .github/
     └── workflows/
         └── project-validation.yml
@@ -156,9 +159,14 @@ Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso
 - `docs/hubspot-integration.md`: mapeo y límites de integración con el CRM.
 - `docs/testing-checklist.md`: pasos de validación y criterios de aceptación.
 - `docs/implementation-status.md`: estado actual, evidencia y tareas bloqueadas.
+- `portfolio/case-study-es.md` y `portfolio/case-study-en.md`: borradores bilingües para el portfolio, sin resultados no medidos.
 - `.github/workflows/project-validation.yml` y `tests/test_project_assets.py`: validación automática de los artefactos versionados.
 
 Los seis registros de HubSpot son los únicos registros CRM creados para el caso hasta ahora. Los escenarios adicionales de Marea Retail y Litoral Gestión existen exclusivamente en el seed SQL.
 
 
 El workflow de validación ejecuta pruebas estáticas en cada push y pull request. No sustituye la ejecución de los scripts en SQL Server ni la validación del PBIX y del flujo de Power Automate.
+
+## 11. Caso de portfolio
+
+Los borradores en español e inglés están en `portfolio/`. Deben actualizarse después de ejecutar SQL Server, validar el dashboard y desplegar el flujo de automatización. No atribuyen resultados comerciales u operativos que todavía no hayan sido medidos.
