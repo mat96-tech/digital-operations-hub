@@ -2,41 +2,44 @@
 
 **Última actualización:** 17 de diciembre de 2026  
 **Repositorio:** [mat96-tech/digital-operations-hub](https://github.com/mat96-tech/digital-operations-hub)  
-**Rama:** `main`  
+**Rama de trabajo:** codex/local-sql-alert  
 **Visibilidad:** privada
 
-## Completado en GitHub
+## Completado en el repositorio
 
-- Estructura de proyecto, README, arquitectura y SOP.
-- Modelo SQL Server: empresas, contactos, negocios, proyectos, documentos, tareas y log de actividad.
-- Extensión de esquema con control de existencia para permitir re-ejecución.
-- Seed SQL repetible con datos ficticios y claves internas/externas diferenciadas.
-- Consultas analíticas de pipeline, primer contacto, tareas vencidas, documentación, cumplimiento de plazos y calidad de datos.
-- Diccionario de KPI y medidas DAX iniciales con protección para importes en monedas distintas.
-- Diseño de alerta de oportunidades abiertas sin próximo paso.
-- Documentación de integración y límites de escritura en HubSpot.
-- Pruebas Python de integridad de artefactos y workflow de GitHub Actions.
-- Borradores de caso de estudio en español e inglés, con límites y resultados pendientes explícitos.
+- Modelo SQL Server, esquema repetible, datos sintéticos y consultas analíticas.
+- Diccionario de KPI, medidas DAX y especificación de integración.
+- Guías operativas y borradores del caso de estudio en español e inglés.
+- Alternativa local sin conectores prémium: script PowerShell de solo lectura y guía para Windows Task Scheduler, en automation/local-sql-alert.ps1 y automation/local-sql-alert.md.
 
-## HubSpot
+## Completado en la computadora, según las comprobaciones comunicadas por el usuario
 
-Se mantienen los seis registros ficticios creados expresamente para este caso: dos empresas, dos contactos y dos negocios. Los dos negocios siguen en el pipeline predeterminado, en sus etapas iniciales. No se modificaron los registros de muestra preexistentes ni el pipeline.
+- SQL Server Developer y SSMS instalados; el usuario confirmó conexión al motor local y creación de DigitalOperationsHub.
+- Esquema y seed ejecutados. Después de corregir nombres de columnas, el usuario informó que las consultas finalizaron correctamente y mostraron resultados.
+- Tablas importadas en Power BI y relaciones configuradas por claves internas.
+- Informe guardado con páginas Overview, Revenue Operations y Delivery Operations; el usuario informó que las tarjetas, gráficos, segmentación y medidas principales funcionan.
+- Medida de tiempo promedio hasta primer contacto informada como 1,15 horas; el porcentaje de cumplimiento se configuró en formato porcentual.
+- En HubSpot se comprobaron seis registros ficticios vinculados al caso. El informe usa una muestra acotada y datos sintéticos locales; no hay sincronización automática entre HubSpot y SQL Server.
 
-El seed SQL incorpora esos seis IDs externos y añade registros locales adicionales para probar entrega, tareas, documentos y alertas. Los registros marcados `LOCAL_SEED` no existen en HubSpot y no se sincronizan.
+Esta sección resume las validaciones del usuario; no afirma que esta sesión haya ejecutado SSMS o Power BI localmente.
 
-## Evidencia de CI
+## Automatización sin Premium
 
-La ejecución ampliada del workflow **Project asset validation** terminó correctamente con 11 tests aprobados: [ver ejecución de GitHub Actions](https://github.com/mat96-tech/digital-operations-hub/actions/runs/50156144235).
+La cuenta de Power Automate muestra que los conectores prémium y locales no están disponibles. Para mantener el costo en cero, la implementación cambia a Windows PowerShell 5.1 y el Programador de tareas:
 
-La validación es estática: comprueba que los artefactos estén presentes y que determinadas reglas del proyecto se mantengan. No equivale a ejecutar el SQL contra una instancia real de SQL Server.
+- Consulta solo sales.Deal en localhost / DigitalOperationsHub, con autenticación integrada de Windows.
+- Detecta negocios abiertos sin NextStepAt y muestra un aviso local.
+- Deja bitácora local y evita repetir un aviso para el mismo negocio en el mismo día.
+- No escribe en SQL Server ni HubSpot, no usa gateway, API, token ni conectores prémium.
 
-## Pendiente de validación en herramientas externas
+**Estado:** los archivos y el procedimiento están preparados. Falta que se instalen y ejecuten en la PC del usuario; no se afirma que la alerta o la tarea diaria ya se hayan validado.
 
-1. **SQL Server:** ejecutar `database/schema.sql`, `database/seed.sql` y `database/queries.sql` en una base local `DigitalOperationsHub`. El motor SQL no se ha ejecutado desde esta conversación.
-2. **Power BI:** conectar la base local, importar tablas, crear relaciones, agregar medidas DAX y guardar el PBIX localmente. El conector de Power BI está pendiente de conexión.
-3. **Power Automate:** el flujo está especificado, pero no desplegado. No hay una conexión directa de Power Automate disponible en esta sesión.
-4. **Portfolio:** después de validar el dashboard y la automatización, redactar el caso de estudio final en español e inglés y preparar capturas/demo.
+## Pendiente para cerrar el proyecto
 
-## Criterio de seguridad
+1. Instalar y ejecutar una vez la alerta local; revisar la notificación y los archivos de registro.
+2. Crear y comprobar la tarea diaria en el Programador de tareas.
+3. Guardar evidencia final del informe y preparar la presentación breve/caso de estudio, incluyendo que la automatización corre localmente y que los datos de demostración son sintéticos.
 
-No compartir contraseñas, tokens de HubSpot, credenciales de Microsoft ni archivos reales de clientes en el chat o en GitHub. Los secretos deben gestionarse desde los mecanismos de credenciales de cada plataforma. Las credenciales no forman parte del alcance del repositorio.
+## Seguridad y alcance
+
+No incluir contraseñas, tokens, credenciales ni datos reales de clientes en GitHub. El script registra solo IDs internos, etapa y origen. La automatización no crea tareas ni cambia etapas o estados de negocio.
