@@ -2,64 +2,63 @@
 
 **Independent case study | Digital Operations, Revenue Operations and Business Intelligence**
 
-**Status:** portfolio draft. Design and implementation assets prepared; validation in SQL Server, Power BI and Power Automate is still pending.
+**Status:** SQL Server and Power BI prototype implemented. Local automation is prepared and awaiting validation on the computer. Final visual evidence is pending.
 
 ## Context
 
-A small digital consultancy needs to manage SME enquiries, sales opportunities and transformation projects. Information can become scattered across email, documents and spreadsheets, limiting visibility into sales follow-up, outstanding documentation and operational performance.
+A small digital consultancy needs to manage SME enquiries, sales opportunities and transformation projects. When information is spread across email, documents and spreadsheets, it becomes harder to track commercial next steps, outstanding documentation and project status.
 
 ## Objective
 
-Design a demonstrator workflow that connects commercial management with project delivery and performance analysis, improving traceability and access to operational metrics.
+Build a demonstrator that connects commercial follow-up with project management and operational analysis, using a clear data model, reviewable metrics and a local follow-up alert.
 
-## Proposed solution
+## Implemented solution
 
-The case study is structured around five components:
+1. **CRM and Revenue Operations:** a sample of companies, contacts and deals in HubSpot.
+2. **Operational management:** projects, tasks, documents, owners and statuses in a local database.
+3. **Data:** a SQL Server relational model with separate internal keys and external references.
+4. **Business Intelligence:** a Power BI report with Overview, Revenue Operations, Delivery Operations and Document Control pages.
+5. **Automation:** PowerShell and Windows Task Scheduler to alert on open deals without a next step, with a local log.
 
-1. **CRM and Revenue Operations:** companies, contacts, deals, stages and next steps in HubSpot.
-2. **Operational management:** projects, tasks, documents, owners and statuses.
-3. **Data:** a relational SQL Server model with separate internal keys and external references.
-4. **Business Intelligence:** commercial and operational metrics in Power BI.
-5. **Automation:** alerts for open opportunities without a next step, including human review and error logging.
+The conceptual workflow moves from a commercial enquiry through follow-up and operational delivery to management reporting. For this demonstrator, HubSpot and SQL records are not synchronized live: six fictional CRM records and synthetic local data were used for the operational components.
 
-## Process flow
-
-SME enquiry → CRM registration and qualification → opportunity follow-up → project creation after commercial close → document and task control → SQL consolidation → management dashboard.
-
-Automation is limited to detection and notification. It does not approve documents, change sales stages or close deals on its own.
+The automation detects and notifies. It does not approve documents, create HubSpot tasks, change sales stages or close deals.
 
 ## Technology stack
 
 - HubSpot CRM
 - SQL Server / T-SQL
 - Power BI / DAX
-- Microsoft Power Automate (design documented; deployment pending)
+- Windows PowerShell 5.1 and Task Scheduler
 - GitHub and GitHub Actions
 
-## Assets currently implemented in the repository
+Power Automate was evaluated, but the account does not include the required premium/local connector. To avoid recurring costs, the alert was implemented as a local computer task that queries SQL with Windows authentication.
 
-- Documented architecture and standard operating procedure.
-- Relational schema and SQL seed with synthetic data.
-- Queries for pipeline, first response, documents, tasks, schedule compliance and data quality.
-- KPI dictionary and initial DAX measures.
-- Alert workflow specification.
-- Automated repository asset-integrity tests in GitHub Actions.
+## Scope and validation
+
+- The user ran the SQL schema, synthetic seed and analytics queries in SQL Server and reported that the queries completed without errors.
+- Tables were imported and relationships configured in Power BI.
+- The user reported that the report cards, visuals, measures and slicer work.
+- The local alert script, installer and guide are prepared. The task was installed on the computer and run manually; confirmation that the alert appeared and will recur daily is still pending.
 
 ## Defined metrics
 
-- Open opportunities and pipeline amount by currency.
+- Open deals by stage and source.
+- Pipeline amount kept separate by currency.
 - Average time to first contact.
-- Open opportunities without a next step.
+- Deals without a next step.
 - Active projects and cycle time.
-- Outstanding or observed documents.
+- Documents by status.
 - Overdue tasks.
-- On-time project completion.
+- On-time completion.
 
-## Data and outcomes
+## Data, outcomes and limitations
 
-The project uses fictional organisations, contacts, deals and metrics only. Two companies, two contacts and two deals were created as demonstration records in a private HubSpot portal. Additional project, document and task records remain in the synthetic SQL environment.
+The case uses fictional HubSpot records and synthetic SQL Server data. The report is a limited sample; it is not a live integration between the two systems.
 
-**No real operational improvements or commercial outcomes have been measured.** The dashboard and automation must be executed and validated before quantitative results are presented. No savings, conversion uplift or cycle-time reductions are claimed without evidence.
+The user observed demonstration values, including a 1.15-hour average time to first contact. These values describe only the seed data and are not real business outcomes. No operational improvements, savings, conversion increases or time reductions were measured.
+
+The scheduled task queries SQL at 9:00 local time when the computer is available, the Windows session is signed in and SQL Server is running. If a scheduled run is missed, Windows can start it once the computer becomes available. The notification and daily execution still need confirmation on the computer.
 
 ## Evidence
 
@@ -69,11 +68,14 @@ The project uses fictional organisations, contacts, deals and metrics only. Two 
 - [SQL schema](../database/schema.sql)
 - [SQL queries](../database/queries.sql)
 - [DAX measures](../powerbi/measures.dax)
+- [Local automation guide](../automation/local-sql-alert.md)
 - [Implementation status](../docs/implementation-status.md)
+
+Final screenshots of the report and local alert are still needed to close the portfolio draft.
 
 ## Demonstrated capabilities
 
-Process optimisation and documentation, CRM and RevOps, relational data modelling, SQL querying, KPI definition, dashboard design, controlled automation and structured delivery of a scoped digital operations project.
+Process documentation and improvement, CRM and RevOps, relational modeling, SQL, KPI definition, dashboard design, controlled local automation and clear communication of limitations.
 
 ---
 
