@@ -5,7 +5,7 @@ Las casillas de SQL Server y Power BI reflejan lo que el usuario informó y most
 ## Repositorio
 - [x] Estructura, README, arquitectura y SOP versionados.
 - [x] Esquema SQL, seed sintético, consultas y medidas DAX preparados.
-- [x] Borradores del caso de estudio en español e inglés preparados.
+- [x] Borradores del caso de estudio en español e inglés actualizados con el alcance real y la alternativa local.
 - [x] Alternativa local sin Premium y su instalador en un paso documentados en automation/.
 - [ ] Revisar la rama codex/local-sql-alert y decidir cuándo incorporarla a main.
 
@@ -39,7 +39,7 @@ Las casillas de SQL Server y Power BI reflejan lo que el usuario informó y most
 - [ ] Revisar el comportamiento cuando SQL Server no esté disponible.
 
 ## Cierre y portfolio
-- [ ] Guardar capturas del CRM y del informe usando datos sintéticos.
-- [ ] Actualizar el caso de estudio con los resultados finales y el alcance real de la automatización local.
-- [ ] Preparar versión en inglés y demo breve.
+- [ ] Guardar capturas finales del CRM, el informe y el aviso usando datos sintéticos.
+- [ ] Añadir la evidencia de la ejecución local al caso de estudio.
+- [ ] Preparar una demo breve en inglés y español.
 - [ ] No publicar datos reales ni credenciales.
