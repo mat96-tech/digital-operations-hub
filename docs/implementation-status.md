@@ -9,7 +9,7 @@
 
 - Modelo SQL Server, esquema repetible, datos sintéticos y consultas analíticas.
 - Diccionario de KPI, medidas DAX y especificación de integración.
-- Guías operativas y borradores del caso de estudio en español e inglés.
+- Guías operativas y borradores del caso de estudio en español e inglés, actualizados con el estado real y sus limitaciones.
 - Alternativa local sin conectores prémium: script de solo lectura, instalador y guía para Windows Task Scheduler, en automation/local-sql-alert.ps1, automation/install-local-sql-alert.ps1, automation/install-local-sql-alert.cmd y automation/local-sql-alert.md.
 
 ## Completado en la computadora, según las comprobaciones comunicadas por el usuario
@@ -38,7 +38,7 @@ La cuenta de Power Automate muestra que los conectores prémium y locales no est
 
 1. Instalar y ejecutar una vez la alerta local; revisar la notificación y los archivos de registro.
 2. Crear y comprobar la tarea diaria en el Programador de tareas.
-3. Guardar evidencia final del informe y preparar la presentación breve/caso de estudio, incluyendo que la automatización corre localmente y que los datos de demostración son sintéticos.
+3. Adjuntar capturas finales del informe y del aviso local; preparar una demo breve con datos sintéticos.
 
 ## Seguridad y alcance
 
