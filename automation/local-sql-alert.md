@@ -2,55 +2,46 @@
 
 ## Estado
 
-Alternativa sin conectores prémium preparada en `local-sql-alert.ps1`. Queda instalar el archivo en la PC, ejecutarlo con el usuario de Windows que accede a SQL Server y crear la tarea diaria en el Programador de tareas.
+La alternativa sin conectores prémium está preparada. El instalador registra la tarea diaria para el usuario de Windows actual. Todavía falta correrla en la computadora y confirmar que llega el aviso.
 
 ## Qué hace
 
-- Consulta en modo de solo lectura la base local `DigitalOperationsHub`.
-- Busca negocios abiertos con `ClosedDate` y `NextStepAt` vacíos.
-- Muestra una notificación de Windows por cada negocio nuevo que cumpla la regla.
-- Evita repetir la notificación del mismo `DealKey` durante el mismo día.
-- Guarda una bitácora de ejecuciones, errores e IDs de negocio bajo `%LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs`.
-- Guarda el estado de deduplicación en `%LOCALAPPDATA%\DigitalOperationsHub\Automation\alert-state.txt`.
-- No modifica SQL Server ni HubSpot y no necesita contraseñas, tokens, Power Automate Premium ni una puerta de enlace.
+- Consulta en modo de solo lectura la base local DigitalOperationsHub.
+- Busca negocios abiertos con ClosedDate y NextStepAt vacíos.
+- Muestra un aviso agrupado con la cantidad de negocios nuevos que cumplen la regla.
+- No repite el aviso para los mismos DealKey durante ese día.
+- Guarda bitácoras en %LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs y el estado diario en %LOCALAPPDATA%\DigitalOperationsHub\Automation\alert-state.txt.
+- No modifica SQL Server ni HubSpot y no requiere contraseñas, tokens, Power Automate Premium, gateway o conectores locales.
 
-El aviso actual incluye todos los orígenes. Con el seed de demostración, la primera ejecución debe detectar un negocio `LOCAL_SEED` sin próximo paso. Los negocios `HUBSPOT` actuales sí tienen próximo paso.
+Con los datos de demostración, la primera ejecución debería encontrar un negocio LOCAL_SEED sin próximo paso. Los negocios HUBSPOT de la muestra tienen próximo paso.
 
 ## Requisitos
 
-- Windows PowerShell 5.1.
-- El servicio SQL Server local iniciado.
-- El usuario de Windows que ejecuta la tarea debe poder leer la base `DigitalOperationsHub`.
-- La tarea debe ejecutarse con la sesión del usuario iniciada para mostrar la notificación.
+- Windows PowerShell 5.1, incluido en Windows.
+- SQL Server local iniciado y base DigitalOperationsHub disponible.
+- El usuario de Windows debe poder leer la base.
+- La sesión de Windows debe estar iniciada para que aparezca el aviso.
 
-## Instalación
+## Instalación sencilla
 
-1. Guardá `local-sql-alert.ps1` en una carpeta estable, por ejemplo:
-   `C:\Users\matia\Documents\DigitalOperationsHub\automation\local-sql-alert.ps1`
-2. Abrí **Programador de tareas** y elegí **Crear tarea básica**.
-3. Asignale el nombre **Digital Operations Hub — alerta local**.
-4. Elegí un desencadenador **Diariamente** y una hora, por ejemplo 09:00.
-5. En **Acción**, elegí **Iniciar un programa**:
-   - Programa: `powershell.exe`
-   - Argumentos: `-NoProfile -ExecutionPolicy Bypass -File "C:\Users\matia\Documents\DigitalOperationsHub\automation\local-sql-alert.ps1"`
-   - Iniciar en: `C:\Users\matia\Documents\DigitalOperationsHub\automation`
-6. Abrí las propiedades de la tarea y seleccioná **Ejecutar solo cuando el usuario haya iniciado sesión** para que Windows pueda mostrar la notificación.
-7. Guardá la tarea con tu usuario de Windows.
+1. Descargá estos tres archivos de la carpeta automation de esta rama: local-sql-alert.ps1, install-local-sql-alert.ps1 e install-local-sql-alert.cmd.
+2. Guardalos juntos en una carpeta estable, por ejemplo Documents\DigitalOperationsHub\automation.
+3. Hacé doble clic en install-local-sql-alert.cmd.
+4. La ventana informa si se registró la tarea. Por defecto queda programada todos los días a las 09:00, hora de Windows.
+5. Para probarla ahora, abrí Inicio, buscá Programador de tareas, entrá a Biblioteca del Programador de tareas, localizá Digital Operations Hub - alerta local y elegí Ejecutar.
 
-Si la carpeta tiene otra ubicación, reemplazá la ruta en **Argumentos** y **Iniciar en**. No configures una contraseña de SQL: el script usa autenticación integrada de Windows.
+El instalador copia el script a %LOCALAPPDATA%\DigitalOperationsHub\Automation y registra la tarea para tu usuario. No cambia la política de ejecución de PowerShell de forma permanente ni requiere una contraseña de SQL. Si el instalador muestra un error, conservá el texto y compartilo para corregirlo.
 
-## Primera ejecución y control
+## Comprobación y registros
 
-Ejecutá la tarea una vez desde el Programador de tareas. Con los datos de demostración debe aparecer un aviso. La siguiente ejecución del mismo día no debe repetirlo para el mismo negocio.
+Con el seed actual, la primera ejecución debe mostrar un aviso de Windows. Revisá estos archivos si no aparece o si la tarea muestra un error:
 
-Revisá estos archivos si el aviso no aparece o si hay un error:
+- %LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs\run.log
+- %LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs\alerts.log
+- %LOCALAPPDATA%\DigitalOperationsHub\Automation\alert-state.txt
 
-- `%LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs\run.log`
-- `%LOCALAPPDATA%\DigitalOperationsHub\Automation\Logs\alerts.log`
-- `%LOCALAPPDATA%\DigitalOperationsHub\Automation\alert-state.txt`
-
-La computadora debe estar encendida, la sesión de Windows iniciada y SQL Server disponible a la hora programada. Si la tarea se ejecuta después de que el usuario cierre sesión, el registro seguirá escribiéndose pero no se verá la notificación.
+La computadora debe estar encendida y SQL Server disponible. La tarea se ejecuta con la sesión del usuario actual; la notificación requiere que esa sesión siga iniciada a la hora programada.
 
 ## Alcance y cuidado de datos
 
-La consulta solo lee `sales.Deal`. La bitácora guarda IDs, etapa y origen, sin nombres de contactos ni correos. El script no crea tareas, no cambia etapas, no cierra negocios y no llama a la API de HubSpot.
+La consulta solo lee sales.Deal. La bitácora guarda IDs, etapa y origen, sin nombres ni correos. El script no crea tareas CRM, no cambia etapas, no cierra negocios y no llama a la API de HubSpot.
