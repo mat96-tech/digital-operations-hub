@@ -10,14 +10,14 @@
 - Modelo SQL Server, esquema repetible, datos sintéticos y consultas analíticas.
 - Diccionario de KPI, medidas DAX y especificación de integración.
 - Guías operativas y borradores del caso de estudio en español e inglés.
-- Alternativa local sin conectores prémium: script PowerShell de solo lectura y guía para Windows Task Scheduler, en automation/local-sql-alert.ps1 y automation/local-sql-alert.md.
+- Alternativa local sin conectores prémium: script de solo lectura, instalador y guía para Windows Task Scheduler, en automation/local-sql-alert.ps1, automation/install-local-sql-alert.ps1, automation/install-local-sql-alert.cmd y automation/local-sql-alert.md.
 
 ## Completado en la computadora, según las comprobaciones comunicadas por el usuario
 
 - SQL Server Developer y SSMS instalados; el usuario confirmó conexión al motor local y creación de DigitalOperationsHub.
 - Esquema y seed ejecutados. Después de corregir nombres de columnas, el usuario informó que las consultas finalizaron correctamente y mostraron resultados.
 - Tablas importadas en Power BI y relaciones configuradas por claves internas.
-- Informe guardado con páginas Overview, Revenue Operations y Delivery Operations; el usuario informó que las tarjetas, gráficos, segmentación y medidas principales funcionan.
+- Informe guardado con páginas Overview, Revenue Operations, Delivery Operations y Document Control; el usuario informó que las tarjetas, gráficos, segmentación y medidas principales funcionan.
 - Medida de tiempo promedio hasta primer contacto informada como 1,15 horas; el porcentaje de cumplimiento se configuró en formato porcentual.
 - En HubSpot se comprobaron seis registros ficticios vinculados al caso. El informe usa una muestra acotada y datos sintéticos locales; no hay sincronización automática entre HubSpot y SQL Server.
 
@@ -32,7 +32,7 @@ La cuenta de Power Automate muestra que los conectores prémium y locales no est
 - Deja bitácora local y evita repetir un aviso para el mismo negocio en el mismo día.
 - No escribe en SQL Server ni HubSpot, no usa gateway, API, token ni conectores prémium.
 
-**Estado:** los archivos y el procedimiento están preparados. Falta que se instalen y ejecuten en la PC del usuario; no se afirma que la alerta o la tarea diaria ya se hayan validado.
+**Estado:** el script y el instalador en un paso están preparados. Falta que se ejecuten en la PC del usuario; no se afirma que la alerta o la tarea diaria ya se hayan validado.
 
 ## Pendiente para cerrar el proyecto
 
