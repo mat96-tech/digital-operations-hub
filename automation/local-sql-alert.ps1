@@ -133,20 +133,20 @@ if ($newDeals.Count -eq 0) {
     exit 0
 }
 
-foreach ($deal in $newDeals) {
-    $dealId = [string]$deal.DealKey
-    Add-Content -LiteralPath $statePath -Value "$today|$dealId" -Encoding UTF8
-    Write-LocalLog -Path $alertLogPath -Level 'ALERT' -Message "DealKey=$dealId; PipelineStage=$($deal.PipelineStage); SourceSystem=$($deal.SourceSystem)"
-}
-
 $count = $newDeals.Count
 $message = "$count negocio(s) abierto(s) sin proximo paso. Revisar Power BI."
 try {
     Show-LocalAlert -Message $message
+    foreach ($deal in $newDeals) {
+        $dealId = [string]$deal.DealKey
+        Add-Content -LiteralPath $statePath -Value "$today|$dealId" -Encoding UTF8
+        Write-LocalLog -Path $alertLogPath -Level 'ALERT' -Message "DealKey=$dealId; PipelineStage=$($deal.PipelineStage); SourceSystem=$($deal.SourceSystem)"
+    }
     Write-LocalLog -Path $runLogPath -Level 'INFO' -Message 'Notificacion de Windows solicitada.'
 }
 catch {
-    Write-LocalLog -Path $runLogPath -Level 'WARN' -Message "No se pudo mostrar la notificacion; revisar alerts.log. $($_.Exception.Message)"
+    Write-LocalLog -Path $runLogPath -Level 'ERROR' -Message "No se pudo completar la notificacion local. $($_.Exception.Message)"
+    exit 1
 }
 
 exit 0
