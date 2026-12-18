@@ -2,64 +2,63 @@
 
 **Caso de estudio independiente | Operaciones digitales, RevOps y Business Intelligence**
 
-**Estado:** borrador de portfolio. Diseño y artefactos preparados; validación en SQL Server, Power BI y Power Automate pendiente.
+**Estado:** prototipo implementado con SQL Server y Power BI. La automatización local está preparada y pendiente de validación en la computadora. Evidencia visual final pendiente.
 
 ## Contexto
 
-Una consultora digital pequeña necesita gestionar solicitudes de pymes, oportunidades comerciales y proyectos de transformación. La información puede quedar distribuida entre correos, documentos y hojas de cálculo, con visibilidad limitada sobre el seguimiento comercial, la documentación pendiente y el rendimiento operativo.
+Una consultora digital pequeña necesita gestionar solicitudes de pymes, oportunidades comerciales y proyectos de transformación. Si la información queda repartida entre correo, documentos y hojas de cálculo, se vuelve más difícil seguir los próximos pasos comerciales, controlar documentación y entender el estado de los proyectos.
 
 ## Objetivo
 
-Diseñar un flujo demostrativo que conecte la gestión comercial con la ejecución de proyectos y el análisis de resultados, mejorando la trazabilidad y la disponibilidad de indicadores.
+Construir un demostrador que conecte el seguimiento comercial con la gestión de proyectos y el análisis operativo, con un modelo de datos claro, métricas revisables y una alerta local de seguimiento.
 
-## Solución propuesta
+## Solución implementada
 
-El caso se organiza en cinco componentes:
+1. **CRM y Revenue Operations:** muestra de empresas, contactos y negocios en HubSpot.
+2. **Gestión operativa:** proyectos, tareas, documentos, responsables y estados en la base local.
+3. **Datos:** modelo relacional de SQL Server con claves internas y referencias externas separadas.
+4. **Business Intelligence:** informe de Power BI con páginas Overview, Revenue Operations, Delivery Operations y Document Control.
+5. **Automatización:** PowerShell y Programador de tareas de Windows para alertar sobre negocios abiertos sin próximo paso, con registro local.
 
-1. **CRM y Revenue Operations:** empresas, contactos, negocios, etapas y próximos pasos en HubSpot.
-2. **Gestión operativa:** proyectos, tareas, documentos, responsables y estados.
-3. **Datos:** modelo relacional en SQL Server con identificadores internos y referencias externas separadas.
-4. **Business Intelligence:** indicadores comerciales y operativos en Power BI.
-5. **Automatización:** alerta de oportunidades abiertas sin próximo paso, con revisión humana y registro de errores.
+El flujo conceptual va desde la solicitud comercial hasta su seguimiento, ejecución operativa y lectura de indicadores. Para este demostrador, los registros de HubSpot y SQL no se sincronizan en vivo: se utilizaron seis registros ficticios del CRM y datos sintéticos locales para las partes operativas.
 
-## Flujo de proceso
-
-Solicitud de una pyme → registro y calificación en CRM → seguimiento de oportunidad → alta del proyecto tras el cierre comercial → control de documentos y tareas → consolidación SQL → dashboard de gestión.
-
-La automatización se limita a detectar y notificar. No aprueba documentación, no modifica etapas comerciales y no cierra negocios por sí sola.
+La automatización detecta y notifica. No aprueba documentos, crea tareas en HubSpot, cambia etapas ni cierra negocios.
 
 ## Tecnologías
 
 - HubSpot CRM
 - SQL Server / T-SQL
 - Power BI / DAX
-- Microsoft Power Automate (diseño documentado, despliegue pendiente)
+- Windows PowerShell 5.1 y Programador de tareas
 - GitHub y GitHub Actions
 
-## Alcance implementado en el repositorio
+Se evaluó Power Automate, pero la cuenta no tiene disponible el conector prémium/local requerido. Para evitar costos, la alerta se implementó como una alternativa que se ejecuta en la PC y consulta SQL con autenticación de Windows.
 
-- Arquitectura y procedimiento operativo documentados.
-- Esquema relacional y seed SQL con datos sintéticos.
-- Consultas de pipeline, primer contacto, documentos, tareas, cumplimiento de fechas y calidad de datos.
-- Diccionario de KPI y medidas DAX iniciales.
-- Diseño de flujo de alertas.
-- Pruebas automáticas de integridad de artefactos en GitHub Actions.
+## Alcance y validación
+
+- Esquema relacional, seed sintético y consultas analíticas preparados y ejecutados por el usuario en SQL Server; el usuario informó que las consultas finalizaron sin errores.
+- Tablas importadas y relaciones configuradas en Power BI.
+- El usuario informó que las tarjetas, visualizaciones, medidas y segmentación del informe funcionan.
+- Script local de alerta, instalador y guía preparados. La tarea se instaló en la PC y se ejecutó manualmente; la confirmación del aviso y de la recurrencia diaria aún está pendiente.
 
 ## Indicadores definidos
 
-- Oportunidades abiertas y valor del pipeline por moneda.
-- Tiempo medio de primer contacto.
+- Oportunidades abiertas por etapa y origen.
+- Importe del pipeline separado por moneda.
+- Tiempo promedio hasta primer contacto.
 - Oportunidades sin próximo paso.
 - Proyectos activos y tiempo de ciclo.
-- Documentos pendientes u observados.
+- Documentos por estado.
 - Tareas vencidas.
 - Cumplimiento de fechas objetivo.
 
-## Datos y resultados
+## Datos, resultados y límites
 
-Se utilizan exclusivamente organizaciones, contactos, operaciones y métricas ficticios. Dos empresas, dos contactos y dos negocios fueron creados como registros de demostración en el portal privado de HubSpot. Los datos adicionales de proyectos, documentos y tareas permanecen en el entorno SQL sintético.
+El caso usa registros ficticios de HubSpot y datos sintéticos en SQL Server. El informe es una muestra acotada; no constituye una integración en vivo entre ambos sistemas.
 
-**No se han medido mejoras operativas ni resultados comerciales reales.** El dashboard y la automatización deben ejecutarse y validarse antes de presentar resultados cuantitativos. No se atribuyen ahorros, aumentos de conversión ni reducciones de tiempos sin evidencia.
+El usuario observó valores de demostración, entre ellos un tiempo promedio de primer contacto de 1,15 horas. Esos números describen únicamente el seed y no resultados empresariales reales. No se midieron mejoras operativas, ahorros, aumentos de conversión ni reducciones de tiempos.
+
+La tarea programada consulta SQL a las 09:00 hora local, si la computadora está disponible, la sesión de Windows está iniciada y SQL Server funciona. Si se pierde la hora programada, Windows puede ejecutar la tarea cuando vuelva a estar disponible. La notificación y la ejecución diaria todavía requieren confirmación en la PC.
 
 ## Evidencia
 
@@ -69,12 +68,15 @@ Se utilizan exclusivamente organizaciones, contactos, operaciones y métricas fi
 - [Modelo SQL](../database/schema.sql)
 - [Consultas SQL](../database/queries.sql)
 - [Medidas DAX](../powerbi/measures.dax)
+- [Guía de automatización local](../automation/local-sql-alert.md)
 - [Estado de implementación](../docs/implementation-status.md)
+
+Las capturas finales del informe y del aviso local quedan pendientes para el cierre del portfolio.
 
 ## Competencias demostradas
 
-Optimización y documentación de procesos, CRM y RevOps, modelado de datos relacional, consultas SQL, definición de KPI, diseño de dashboards, automatización con controles y gestión de un proyecto digital de alcance acotado.
+Documentación y mejora de procesos, CRM y RevOps, modelado relacional, SQL, definición de KPI, diseño de dashboards, automatización local con controles y comunicación explícita de limitaciones.
 
 ---
 
-*Proyecto personal independiente. No representa una implementación productiva ni experiencia laboral para un cliente real.*
+*Proyecto personal independiente. No representa una implementación productiva ni un trabajo realizado para un cliente real.*
