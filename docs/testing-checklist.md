@@ -1,43 +1,45 @@
-# Checklist de validación del MVP
+# Checklist de cierre — Digital Operations Hub
+
+Las casillas de SQL Server y Power BI reflejan lo que el usuario informó y mostró durante la configuración. No son una ejecución independiente desde esta sesión.
 
 ## Repositorio
-- [x] Workflow de GitHub Actions configurado para validar los artefactos en cada push y pull request.
-- [x] Confirmar resultado satisfactorio de la primera ejecución del workflow (7 tests aprobados).
-- [x] Repositorio privado y accesible mediante la integración.
-- [x] README y estructura inicial versionados.
-- [x] Reglas para no versionar secretos ni archivos locales de Power BI.
-- [ ] Revisar cambios desde GitHub y confirmar la rama `main`.
+- [x] Estructura, README, arquitectura y SOP versionados.
+- [x] Esquema SQL, seed sintético, consultas y medidas DAX preparados.
+- [x] Borradores del caso de estudio en español e inglés preparados.
+- [x] Alternativa local sin Premium documentada en automation/local-sql-alert.md.
+- [ ] Revisar la rama codex/local-sql-alert y decidir cuándo incorporarla a main.
 
-## SQL Server
-- [ ] Crear la base local `DigitalOperationsHub`.
-- [ ] Ejecutar `database/schema.sql`.
-- [ ] Ejecutar `database/seed.sql`.
-- [ ] Confirmar 4 empresas, 4 contactos, 5 negocios, 2 proyectos, 5 documentos y 5 tareas.
-- [ ] Ejecutar `database/queries.sql` y revisar que no haya errores.
-- [ ] Validar importes por moneda y fechas de corte.
+## SQL Server local — reportado como completado
+- [x] Instalar SQL Server Developer y SSMS.
+- [x] Conectar al motor local y crear la base DigitalOperationsHub.
+- [x] Ejecutar esquema y seed.
+- [x] Corregir nombres de columnas en consultas y volver a ejecutarlas.
+- [x] Ver resultados de las consultas sin errores.
 
-## HubSpot
-- [x] Dos empresas, dos contactos y dos negocios ficticios creados y asociados.
-- [x] Se mantienen intactos los registros de muestra y el pipeline predeterminado.
-- [ ] Revisar los seis registros en el portal.
-- [ ] Aprobar cualquier futura propiedad, objeto, workflow o escritura adicional antes de crearla.
+## HubSpot — datos de demostración
+- [x] Crear y asociar seis registros ficticios previstos para el caso.
+- [x] Mantener intactos los registros de muestra preexistentes y el pipeline predeterminado.
+- [x] Limitar el informe a una muestra; no hay sincronización en vivo entre HubSpot y SQL Server.
 
-## Power BI
-- [ ] Conectar a la base SQL local.
-- [ ] Crear relaciones por claves internas.
-- [ ] Agregar medidas de `powerbi/measures.dax`.
-- [ ] Validar medidas contra las consultas SQL.
-- [ ] Guardar el PBIX localmente; no versionarlo en Git.
+## Power BI — reportado como completado
+- [x] Conectar a la base SQL local e importar las tablas.
+- [x] Configurar relaciones por claves internas.
+- [x] Crear medidas y visuales para Overview, Revenue Operations y Delivery Operations.
+- [x] Comprobar las tarjetas, gráficos y segmentación con los datos disponibles.
+- [x] Guardar el archivo localmente.
+- [ ] Revisar nombres/unidades y capturar evidencia final para el caso de estudio.
 
-## Power Automate
-- [ ] Elegir y conectar origen autorizado (HubSpot o SQL Server).
-- [ ] Crear el flujo siguiendo `automation/flow-spec.md`.
-- [ ] Probar que el negocio local de Litoral sin próximo paso genera una alerta y que no se duplica en el mismo día.
-- [ ] Verificar que el flujo no actualiza etapas ni cierra negocios.
+## Automatización local sin Premium
+- [x] Preparar consulta SQL de solo lectura para negocios abiertos sin próximo paso.
+- [x] Preparar aviso de Windows y registro local, sin tokens ni escritura en CRM.
+- [ ] Guardar local-sql-alert.ps1 en la PC del usuario.
+- [ ] Ejecutarlo una vez y comprobar la notificación y los archivos de registro.
+- [ ] Crear una tarea diaria en el Programador de tareas.
+- [ ] Comprobar que el mismo negocio no genere avisos repetidos el mismo día.
+- [ ] Revisar el comportamiento cuando SQL Server no esté disponible.
 
-## Portfolio
-- [x] Borradores del caso de estudio en español e inglés preparados, pendientes de evidencia final.
-- [ ] Capturar CRM y dashboard con datos sintéticos.
-- [ ] Publicar arquitectura, problema, proceso, métricas y limitaciones.
-- [ ] Aclarar que es un caso de estudio independiente.
+## Cierre y portfolio
+- [ ] Guardar capturas del CRM y del informe usando datos sintéticos.
+- [ ] Actualizar el caso de estudio con los resultados finales y el alcance real de la automatización local.
 - [ ] Preparar versión en inglés y demo breve.
+- [ ] No publicar datos reales ni credenciales.
