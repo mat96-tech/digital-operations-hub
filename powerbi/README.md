@@ -1,6 +1,8 @@
 # Power BI — modelo e informe
 
-**Estado:** diseño preparado; el PBIX todavía no fue creado ni validado en Power BI Desktop.
+**Estado:** informe de cuatro páginas creado en Power BI Desktop. El usuario informó que las medidas, visualizaciones y segmentación principales funcionan.
+
+[English guide](README.en.md)
 
 ## Requisitos previos
 
