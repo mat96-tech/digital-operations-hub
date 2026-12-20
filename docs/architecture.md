@@ -1,75 +1,47 @@
 # Arquitectura de la solución
 
+[Documentación en inglés](architecture.en.md) · [README](../README.md)
+
 ## Propósito
 
-Diseñar un flujo operativo sencillo para una consultora digital ficticia que necesita visibilidad sobre sus oportunidades comerciales, proyectos, documentos y resultados.
+Dar a una consultora digital ficticia una visión trazable de oportunidades comerciales, proyectos, documentos y resultados.
 
-## Componentes y responsabilidad
+## Componentes y responsabilidades
 
-| Componente | Responsabilidad | No debe hacer |
-|---|---|---|
-| HubSpot CRM | Fuente de verdad del proceso comercial | Reemplazar el repositorio documental o la base analítica |
-| Power Automate | Orquestar avisos, tareas y pasos repetitivos | Aprobar decisiones de negocio sin intervención |
-| Repositorio documental | Mantener archivos asociados a cada proyecto | Ser una base de datos de métricas |
-| SQL Server | Consolidar datos estructurados para análisis | Convertirse en un CRM paralelo |
-| Power BI | Exponer indicadores y tendencias | Modificar registros operativos |
+| Componente | Responsabilidad |
+|---|---|
+| HubSpot CRM | Registros de demostración de empresas, contactos y negocios |
+| SQL Server | Modelo relacional y consultas analíticas comerciales y operativas |
+| Power BI Desktop | Vistas del informe y medidas DAX |
+| PowerShell y Programador de tareas de Windows | Alerta diaria de solo lectura y registro local |
+| Revisión humana | Decisiones sobre documentos, próximos pasos y excepciones |
 
 ## Flujo lógico
 
-1. **Captación:** se recibe una consulta y se registra una empresa y un contacto.
-2. **Calificación:** se evalúan necesidad, encaje, prioridad y próximo paso.
-3. **Oportunidad:** se crea un negocio en HubSpot y se actualiza su etapa.
-4. **Inicio del proyecto:** al ganar el negocio, se abre un proyecto operativo con responsable, alcance y fechas.
-5. **Documentación:** se registra cada documento requerido, su estado y la validación.
-6. **Ejecución:** el equipo actualiza tareas, bloqueos y entregables.
-7. **Consolidación:** los datos necesarios se llevan al modelo SQL mediante una carga controlada.
-8. **Análisis:** Power BI presenta indicadores comerciales, operativos y de calidad.
+1. Registrar una consulta, empresa y contacto.
+2. Calificar la oportunidad y asignar un próximo paso.
+3. Seguir el negocio en el CRM.
+4. Representar la entrega mediante un proyecto, tareas y documentos.
+5. Cargar los registros de demostración en el modelo SQL mediante un proceso controlado.
+6. Revisar indicadores en Power BI.
+7. Revisar las alertas de negocios abiertos sin próximo paso.
 
-## Automatización y control humano
+## Datos e integración
 
-La automatización puede:
-- avisar cuando un negocio lleva demasiado tiempo sin actividad;
-- crear una tarea al cambiar una oportunidad a una etapa definida;
-- notificar que falta documentación;
-- clasificar documentos como sugerencia inicial.
+Las claves internas de SQL relacionan empresas, contactos, negocios, proyectos, tareas y documentos. Los identificadores externos del CRM se conservan por separado. Los importes se analizan por moneda.
 
-La automatización **no** debe confirmar por sí sola la validez de documentación, aprobar pagos, comprometer plazos ni cambiar estados críticos sin reglas y controles acordados. Las clasificaciones asistidas deben quedar sujetas a revisión humana.
+La muestra de HubSpot y los escenarios locales usan datos ficticios. El demostrador no incluye sincronización en vivo entre ambos sistemas. Los escenarios exclusivamente locales se identifican como `LOCAL_SEED`.
 
-## Modelo de integración
+## Informe y automatización
 
-Para el MVP, las conexiones entre herramientas se implementarán de forma gradual. Una exportación controlada o una carga CSV puede servir como primer mecanismo de integración, siempre que quede documentada su fecha y origen. No se afirmará que existe sincronización automática hasta que haya sido probada.
+El informe contiene las vistas Overview, Revenue Operations, Delivery Operations y Document Control. Las medidas muestran conteos, tiempos e importes separados por moneda.
 
-## Decisiones de diseño
+La tarea local consulta negocios abiertos sin fecha de próximo paso y registra el resultado. El usuario informó una ejecución a las 09:00 con consulta completada y solicitud de notificación en el registro. La revisión sigue a cargo de una persona.
 
-- Una fuente de verdad por dominio: CRM para ventas, flujo operativo para proyectos, SQL para análisis.
-- Identificadores internos estables en SQL, separados de los IDs externos.
-- Fechas almacenadas en formato compatible con SQL Server y presentadas en zona horaria local cuando corresponda.
-- Datos sintéticos para pruebas y portfolio.
-- Trazabilidad de cambios y errores en las automatizaciones.
-- Métricas definidas en un único diccionario.
+## Límites
 
-## Diagrama de contexto
+El proyecto es un prototipo de portfolio con datos sintéticos. No incluye integración CRM productiva, aprobación automática de documentos o pagos ni mejoras empresariales medidas. Power Automate se evaluó durante la planificación. La alerta implementada utiliza herramientas locales de Windows.
 
-```mermaid
-flowchart TD
-    A[Solicitud de una pyme] --> B[HubSpot CRM]
-    B --> C{¿Oportunidad ganada?}
-    C -- No --> D[Seguimiento comercial]
-    D --> B
-    C -- Sí --> E[Proyecto operativo]
-    E --> F[Documentos y tareas]
-    F --> G[Validación humana]
-    G --> H[SQL Server]
-    H --> I[Power BI]
-    B -. datos comerciales .-> H
-    F -. eventos operativos .-> J[Power Automate]
-    J -. avisos y tareas .-> B
-```
+## Material relacionado
 
-## Fuera de alcance del MVP
-
-- Desarrollo de un CRM propio.
-- Integraciones productivas con sistemas de clientes reales.
-- Procesamiento automático de documentos legales, fiscales o financieros sin revisión.
-- Uso de datos de empleadores o clientes anteriores.
-- Automatización de decisiones que requieran juicio profesional.
+[Procedimiento operativo](sop-lead-to-delivery.md) · [Guía de alerta local](../automation/local-sql-alert.md) · [Consultas SQL](../database/queries.sql) · [Medidas DAX](../powerbi/measures.dax)
