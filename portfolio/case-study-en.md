@@ -2,7 +2,7 @@
 
 **Independent case study | Digital Operations, Revenue Operations and Business Intelligence**
 
-**Status:** SQL Server and Power BI prototype implemented. Local automation is prepared and awaiting validation on the computer. Final visual evidence is pending.
+**Status:** implemented SQL Server and Power BI demonstrator with a scheduled local alert and four report pages.
 
 ## Context
 
@@ -39,7 +39,7 @@ Power Automate was evaluated, but the account does not include the required prem
 - The user ran the SQL schema, synthetic seed and analytics queries in SQL Server and reported that the queries completed without errors.
 - Tables were imported and relationships configured in Power BI.
 - The user reported that the report cards, visuals, measures and slicer work.
-- The local alert script, installer and guide are prepared. The task was installed on the computer and run manually; confirmation that the alert appeared and will recur daily is still pending.
+- The local alert was installed in Task Scheduler. The user reported a scheduled 09:00 run with result `0x0`. The log recorded a completed query and a notification request.
 
 ## Defined metrics
 
@@ -58,20 +58,20 @@ The case uses fictional HubSpot records and synthetic SQL Server data. The repor
 
 The user observed demonstration values, including a 1.15-hour average time to first contact. These values describe only the seed data and are not real business outcomes. No operational improvements, savings, conversion increases or time reductions were measured.
 
-The scheduled task queries SQL at 9:00 local time when the computer is available, the Windows session is signed in and SQL Server is running. If a scheduled run is missed, Windows can start it once the computer becomes available. The notification and daily execution still need confirmation on the computer.
+The scheduled task queries SQL at 9:00 local time when the computer is available, the Windows session is signed in and SQL Server is running. If a scheduled run is missed, Windows can start it once the computer becomes available. The log confirms the notification request. The user did not confirm seeing the notification during that run.
 
 ## Evidence
 
 - [Project repository](https://github.com/mat96-tech/digital-operations-hub)
-- [Architecture](../docs/architecture.md)
-- [Standard operating procedure](../docs/sop-lead-to-delivery.md)
+- [Architecture](../docs/architecture.en.md)
+- [Standard operating procedure](../docs/sop-lead-to-delivery.en.md)
 - [SQL schema](../database/schema.sql)
 - [SQL queries](../database/queries.sql)
 - [DAX measures](../powerbi/measures.dax)
-- [Local automation guide](../automation/local-sql-alert.md)
-- [Implementation status](../docs/implementation-status.md)
+- [Local automation guide](../automation/local-sql-alert.en.md)
+- [Implementation status](../docs/implementation-status.en.md)
 
-Final screenshots of the report and local alert are still needed to close the portfolio draft.
+The [visual case study in Notion](https://app.notion.com/p/43a3ee76c43e81b58fc4c9440586cfcd) includes the four report views and an illustrative explorer.
 
 ## Demonstrated capabilities
 
