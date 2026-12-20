@@ -1,9 +1,11 @@
 # Estado de implementación — Digital Operations Hub
 
-**Última actualización:** 17 de diciembre de 2026  
+**Última actualización:** 20 de diciembre de 2026
+
+[English status](implementation-status.en.md)  
 **Repositorio:** [mat96-tech/digital-operations-hub](https://github.com/mat96-tech/digital-operations-hub)  
 **Rama de trabajo:** codex/local-sql-alert  
-**Visibilidad:** privada
+**Visibilidad:** pública
 
 ## Completado en el repositorio
 
@@ -32,13 +34,15 @@ La cuenta de Power Automate muestra que los conectores prémium y locales no est
 - Deja bitácora local y evita repetir un aviso para el mismo negocio en el mismo día.
 - No escribe en SQL Server ni HubSpot, no usa gateway, API, token ni conectores prémium.
 
-**Estado:** el script y el instalador en un paso están preparados. Falta que se ejecuten en la PC del usuario; no se afirma que la alerta o la tarea diaria ya se hayan validado.
+**Estado:** el usuario informó una ejecución programada a las 09:00 con resultado `0x0`. El registro compartido indica una consulta completada, un negocio abierto sin próximo paso, una alerta nueva y una solicitud de notificación de Windows. La visualización del aviso no quedó confirmada.
 
-## Pendiente para cerrar el proyecto
+## Cierre del demostrador
 
-1. Instalar y ejecutar una vez la alerta local; revisar la notificación y los archivos de registro.
-2. Crear y comprobar la tarea diaria en el Programador de tareas.
-3. Adjuntar capturas finales del informe y del aviso local; preparar una demo breve con datos sintéticos.
+- Informe de cuatro páginas presentado en Notion en español e inglés.
+- Documentación técnica en ambos idiomas y ejemplos SQL y DAX disponibles en el repositorio.
+- La tarea depende del equipo local, SQL Server y la sesión de Windows configurada. La revisión de las excepciones es manual.
+
+El alcance es un proyecto personal con datos sintéticos. No se midieron beneficios comerciales reales.
 
 ## Seguridad y alcance
 
