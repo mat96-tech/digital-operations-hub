@@ -1,8 +1,10 @@
 # Automatización local — alerta de negocios sin próximo paso
 
+[English guide](local-sql-alert.en.md)
+
 ## Estado
 
-La alternativa sin conectores prémium está preparada. El instalador registra la tarea diaria para el usuario de Windows actual. Todavía falta correrla en la computadora y confirmar que llega el aviso.
+La alerta local está instalada para el usuario de Windows. El usuario informó una ejecución programada a las 09:00 con resultado `0x0`. El registro confirmó una consulta completada y una solicitud de notificación. La visualización del aviso no quedó confirmada.
 
 ## Qué hace
 
