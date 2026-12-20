@@ -2,7 +2,7 @@
 
 **Caso de estudio independiente | Operaciones digitales, RevOps y Business Intelligence**
 
-**Estado:** prototipo implementado con SQL Server y Power BI. La automatización local está preparada y pendiente de validación en la computadora. Evidencia visual final pendiente.
+**Estado:** demostrador implementado con SQL Server, Power BI y una alerta local programada. El informe tiene cuatro páginas.
 
 ## Contexto
 
@@ -39,7 +39,7 @@ Se evaluó Power Automate, pero la cuenta no tiene disponible el conector prémi
 - Esquema relacional, seed sintético y consultas analíticas preparados y ejecutados por el usuario en SQL Server; el usuario informó que las consultas finalizaron sin errores.
 - Tablas importadas y relaciones configuradas en Power BI.
 - El usuario informó que las tarjetas, visualizaciones, medidas y segmentación del informe funcionan.
-- Script local de alerta, instalador y guía preparados. La tarea se instaló en la PC y se ejecutó manualmente; la confirmación del aviso y de la recurrencia diaria aún está pendiente.
+- La alerta local se instaló en el Programador de tareas. El usuario informó una ejecución programada a las 09:00 con resultado `0x0`. El registro confirmó la consulta y la solicitud de notificación.
 
 ## Indicadores definidos
 
@@ -58,7 +58,7 @@ El caso usa registros ficticios de HubSpot y datos sintéticos en SQL Server. El
 
 El usuario observó valores de demostración, entre ellos un tiempo promedio de primer contacto de 1,15 horas. Esos números describen únicamente el seed y no resultados empresariales reales. No se midieron mejoras operativas, ahorros, aumentos de conversión ni reducciones de tiempos.
 
-La tarea programada consulta SQL a las 09:00 hora local, si la computadora está disponible, la sesión de Windows está iniciada y SQL Server funciona. Si se pierde la hora programada, Windows puede ejecutar la tarea cuando vuelva a estar disponible. La notificación y la ejecución diaria todavía requieren confirmación en la PC.
+La tarea programada consulta SQL a las 09:00 hora local, si la computadora está disponible, la sesión de Windows está iniciada y SQL Server funciona. Si se pierde la hora programada, Windows puede ejecutar la tarea cuando vuelva a estar disponible. El registro confirma la solicitud de notificación. No se confirmó que el aviso fuera visible en esa ejecución.
 
 ## Evidencia
 
@@ -71,7 +71,7 @@ La tarea programada consulta SQL a las 09:00 hora local, si la computadora está
 - [Guía de automatización local](../automation/local-sql-alert.md)
 - [Estado de implementación](../docs/implementation-status.md)
 
-Las capturas finales del informe y del aviso local quedan pendientes para el cierre del portfolio.
+El [caso visual en Notion](https://matiaslebrero.notion.site/Digital-Operations-Hub-Caso-de-estudio-43a3ee76c43e815b8b8ade3489fea3ca) incluye las cuatro vistas del informe y un explorador ilustrativo.
 
 ## Competencias demostradas
 
