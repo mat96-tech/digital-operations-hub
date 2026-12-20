@@ -1,5 +1,7 @@
 # Digital Operations Hub
 
+[English documentation](README.en.md) · [Caso de estudio en español](portfolio/case-study-es.md)
+
 **Caso de estudio independiente | Operaciones digitales, RevOps, automatización y BI**
 
 Digital Operations Hub es un proyecto de portfolio que modela cómo una consultora digital ficticia puede ordenar su operación comercial y de entrega: desde la entrada de un potencial cliente hasta el seguimiento del proyecto y el análisis de resultados.
@@ -24,34 +26,9 @@ El proyecto propone un flujo único y trazable:
 
 ## 2. Arquitectura funcional
 
-```text
-Captación / formulario
-        |
-        v
-HubSpot CRM
-Empresas - Contactos - Negocios
-        |
-        v
-Calificación y seguimiento
-        |
-        v
-Proyecto operativo
-        |
-        +------> Documentos y checklist
-        |             |
-        |             v
-        |       Clasificación asistida
-        |       + validación humana
-        |
-        v
-Base de datos SQL Server
-        |
-        v
-Power BI
-Pipeline - Operaciones - SLA - Calidad
-```
+HubSpot aporta una muestra comercial. SQL Server organiza los datos sintéticos de ventas y operaciones mediante claves internas. Power BI utiliza el modelo y las medidas DAX para presentar las cuatro vistas del informe.
 
-HubSpot funciona como sistema de registro comercial. SQL Server se utiliza para practicar modelado y consultas analíticas; Power BI, para convertir esos datos en indicadores. La automatización se incorporará de forma incremental. No se presupone que todas las conexiones estén activas desde el inicio.
+Una tarea local de PowerShell consulta los negocios abiertos sin próximo paso y registra el resultado. El seguimiento queda a cargo de una persona. La carga de datos fue controlada y no existe sincronización en vivo entre HubSpot y SQL Server.
 
 ## 3. Alcance del MVP
 
@@ -67,52 +44,27 @@ HubSpot funciona como sistema de registro comercial. SQL Server se utiliza para 
 
 El MVP prioriza un flujo completo y demostrable antes que una gran cantidad de funciones.
 
-## 4. Estructura del repositorio
+## 4. Explorar los entregables
 
-```text
-digital-operations-hub/
-├── README.md
-├── .gitignore
-├── automation/
-│   └── flow-spec.md
-├── data/
-│   └── sample/
-│       └── README.md
-├── database/
-│   ├── schema.sql
-│   ├── seed.sql
-│   ├── queries.sql
-│   └── README.md
-├── docs/
-│   ├── architecture.md
-│   ├── sop-lead-to-delivery.md
-│   ├── hubspot-integration.md
-│   ├── implementation-status.md
-│   └── testing-checklist.md
-├── metrics/
-│   └── kpi-dictionary.md
-├── powerbi/
-│   ├── README.md
-│   └── measures.dax
-├── tests/
-│   └── test_project_assets.py
-├── portfolio/
-│   ├── case-study-es.md
-│   └── case-study-en.md
-└── .github/
-    └── workflows/
-        └── project-validation.yml
-```
+- [Caso de estudio en español](portfolio/case-study-es.md) · [English case study](portfolio/case-study-en.md)
+- [Arquitectura](docs/architecture.md) · [English architecture](docs/architecture.en.md)
+- [Procedimiento operativo](docs/sop-lead-to-delivery.md) · [English procedure](docs/sop-lead-to-delivery.en.md)
+- [Esquema SQL](database/schema.sql), [datos de prueba](database/seed.sql) y [consultas](database/queries.sql)
+- [Guía Power BI](powerbi/README.md) · [English Power BI guide](powerbi/README.en.md) · [Medidas DAX](powerbi/measures.dax)
+- [Guía de alerta local](automation/local-sql-alert.md) · [English alert guide](automation/local-sql-alert.en.md)
+- [Estado de implementación](docs/implementation-status.md) · [English status](docs/implementation-status.en.md)
 
-## 5. Tecnologías previstas
+Los archivos SQL y DAX son comunes a ambos idiomas. Algunos comentarios y documentos de apoyo permanecen en español.
 
-- **HubSpot CRM:** gestión de empresas, contactos y negocios.
-- **SQL Server:** almacenamiento relacional y consultas.
-- **Power BI Desktop:** modelo analítico y visualización.
-- **Power Automate:** automatización de tareas y notificaciones.
-- **GitHub:** control de versiones y documentación.
+## 5. Tecnologías utilizadas
 
-Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso. No se requiere desarrollar una aplicación web propia.
+- **HubSpot CRM:** muestra de empresas, contactos y negocios.
+- **SQL Server:** almacenamiento relacional y consultas analíticas.
+- **Power BI Desktop y DAX:** modelo analítico e informe.
+- **PowerShell y Programador de tareas de Windows:** alerta local y registro de ejecución.
+- **GitHub:** documentación y control de versiones.
+
+Power Automate se evaluó durante la planificación. La alerta implementada utiliza herramientas locales de Windows.
 
 ## 6. Datos y privacidad
 
@@ -143,30 +95,13 @@ Las herramientas se incorporarán solo cuando aporten evidencia concreta al caso
 
 ## 9. Estado
 
-**Fase actual: diseño y artefactos de implementación preparados.** El esquema y seed SQL, consultas, especificación de automatización, medidas DAX y documentación están versionados. La ejecución real en SQL Server, la creación del PBIX y el despliegue de Power Automate siguen pendientes de intervención en las aplicaciones de escritorio/cuentas conectadas.
+**Demostrador implementado.** El usuario informó la ejecución correcta del esquema, datos y consultas SQL, la validación del informe de Power BI y una ejecución programada a las 09:00 con resultado `0x0`. El registro de la tarea indica una consulta completada y una solicitud de notificación. La recepción visual de ese aviso no quedó confirmada. Consultar el [estado de implementación](docs/implementation-status.md).
 
----
+## 10. Artefactos
 
-*Proyecto de portfolio personal. Datos de demostración ficticios.*
-
-
-## 10. Artefactos preparados
-
-- `database/schema.sql` y `database/seed.sql`: estructura relacional y datos de laboratorio.
-- `database/queries.sql`: consultas de pipeline, control documental, tareas, ciclo y calidad.
-- `powerbi/measures.dax`: medidas iniciales para el informe.
-- `automation/flow-spec.md`: diseño de alerta de oportunidades sin próximo paso.
-- `docs/hubspot-integration.md`: mapeo y límites de integración con el CRM.
-- `docs/testing-checklist.md`: pasos de validación y criterios de aceptación.
-- `docs/implementation-status.md`: estado actual, evidencia y tareas bloqueadas.
-- `portfolio/case-study-es.md` y `portfolio/case-study-en.md`: borradores bilingües para el portfolio, sin resultados no medidos.
-- `.github/workflows/project-validation.yml` y `tests/test_project_assets.py`: validación automática de los artefactos versionados.
-
-Los seis registros de HubSpot son los únicos registros CRM creados para el caso hasta ahora. Los escenarios adicionales de Marea Retail y Litoral Gestión existen exclusivamente en el seed SQL.
-
-
-El workflow de validación ejecuta pruebas estáticas en cada push y pull request. No sustituye la ejecución de los scripts en SQL Server ni la validación del PBIX y del flujo de Power Automate.
+El esquema, los datos sintéticos, las consultas, las medidas DAX, las guías y los casos bilingües están disponibles desde la sección 4. Las pruebas automáticas del repositorio revisan artefactos versionados y no sustituyen las comprobaciones locales de SQL Server y Power BI.
 
 ## 11. Caso de portfolio
 
-Los borradores en español e inglés están en `portfolio/`. Deben actualizarse después de ejecutar SQL Server, validar el dashboard y desplegar el flujo de automatización. No atribuyen resultados comerciales u operativos que todavía no hayan sido medidos.
+Los casos en español e inglés están en [portfolio](portfolio/case-study-es.md). Las versiones visuales se encuentran en [Notion en español](https://matiaslebrero.notion.site/Digital-Operations-Hub-Caso-de-estudio-43a3ee76c43e815b8b8ade3489fea3ca) y [Notion in English](https://app.notion.com/p/43a3ee76c43e81b58fc4c9440586cfcd). Los indicadores describen datos de demostración. No se midieron mejoras de un cliente real.
+
